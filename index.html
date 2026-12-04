@@ -650,6 +650,12 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;}
 }
 
+
+/* ── سرعة: هيكل تحميل للصور + زر المزيد ── */
+.gal-slide img,.ci-img{background:linear-gradient(100deg,#e9ebf1 30%,#f6f7fa 50%,#e9ebf1 70%);background-size:200% 100%;animation:kshim 1.2s linear infinite}
+@keyframes kshim{to{background-position:-200% 0}}
+.morebtn{display:block;margin:14px auto;padding:10px 22px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gal-slide img,.ci-img{animation:none}}
 </style>
 </head>
 <body>
@@ -975,148 +981,148 @@ CHANEL &nbsp;◆&nbsp; LOUIS VUITTON &nbsp;◆&nbsp; CARTIER &nbsp;◆&nbsp; RAY
 
 /* ─── DATA ─── */
 const IMGS = {
-  img_hd_lenses_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hd_lenses_1.jpg",
-  img_hd_lenses_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hd_lenses_2.jpg",
-  img_neo_solution_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_neo_solution_1.jpg",
-  img_neo_solution_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_neo_solution_2.jpg",
-  img_lv_cream_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_cream_1.jpg",
-  img_lv_cream_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_cream_2.jpg",
-  img_chanel_cc_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_1.jpg",
-  img_chanel_cc_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_2.jpg",
-  img_chanel_cc_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_3.jpg",
-  img_chanel_cc_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_4.jpg",
-  img_chanel_cc_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_5.jpg",
-  img_chanel_cc_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_6.jpg",
-  img_maybach_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_1.jpg",
-  img_maybach_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_2.jpg",
-  img_maybach_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_3.jpg",
-  img_maybach_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_4.jpg",
-  img_maybach_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_5.jpg",
-  img_maybach_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_6.jpg",
-  img_chanel_dark_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_1.jpg",
-  img_chanel_dark_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_2.jpg",
-  img_chanel_dark_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_3.jpg",
-  img_octa_silver_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_1.jpg",
-  img_octa_silver_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_2.jpg",
-  img_octa_silver_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_3.jpg",
-  img_octa_silver_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_4.jpg",
-  img_octa_silver_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_5.jpg",
-  img_octa_silver_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_6.jpg",
-  img_prada_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_1.jpg",
-  img_prada_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_2.jpg",
-  img_prada_black_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_3.jpg",
-  img_prada_black_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_4.jpg",
-  img_prada_black_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_5.jpg",
-  img_prada_black_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_6.jpg",
-  img_hugo_boss_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_1.jpg",
-  img_hugo_boss_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_2.jpg",
-  img_hugo_boss_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_3.jpg",
-  img_hugo_boss_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_4.jpg",
-  img_hugo_boss_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_5.jpg",
-  img_hugo_boss_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_6.jpg",
-  img_lv_rimless_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_1.jpg",
-  img_lv_rimless_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_2.jpg",
-  img_lv_rimless_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_3.jpg",
-  img_lv_rimless_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_4.jpg",
-  img_dita_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_1.jpg",
-  img_dita_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_2.jpg",
-  img_dita_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_3.jpg",
-  img_dita_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_4.jpg",
-  img_dita_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_5.jpg",
-  img_dita_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_6.jpg",
-  img_prada_white_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_1.jpg",
-  img_prada_white_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_2.jpg",
-  img_prada_white_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_3.jpg",
-  img_prada_white_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_4.jpg",
-  img_prada_white_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_5.jpg",
-  img_prada_white_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_6.jpg",
-  img_lv_white_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_1.jpg",
-  img_lv_white_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_2.jpg",
-  img_lv_white_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_3.jpg",
-  img_lv_white_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_4.jpg",
-  img_lv_white_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_5.jpg",
-  img_lv_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_black_1.jpg",
-  img_lv_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_black_2.jpg",
-  img_cartier_av_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_av_1.jpg",
-  img_prada_octa_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_1.jpg",
-  img_prada_octa_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_2.jpg",
-  img_prada_octa_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_3.jpg",
-  img_prada_octa_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_4.jpg",
-  img_prada_octa_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_5.jpg",
-  img_prada_octa_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_6.jpg",
-  img_matsuda_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_1.jpg",
-  img_matsuda_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_2.jpg",
-  img_matsuda_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_3.jpg",
-  img_matsuda_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_4.jpg",
-  img_matsuda_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_5.jpg",
-  img_matsuda_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_6.jpg",
-  img_round_misc_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_round_misc_1.jpg",
-  img_lv_blue_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_1.jpg",
-  img_lv_blue_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_2.jpg",
-  img_lv_blue_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_3.jpg",
-  img_lv_blue_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_4.jpg",
-  img_cartier_ct_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_1.jpg",
-  img_cartier_ct_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_2.jpg",
-  img_cartier_ct_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_3.jpg",
-  img_cartier_ct_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_4.jpg",
-  img_dg_2270_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_1.jpg",
-  img_dg_2270_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_2.jpg",
-  img_dg_2270_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_3.jpg",
-  img_dg_2270_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_4.jpg",
-  img_tf_raquel_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_1.jpg",
-  img_tf_raquel_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_2.jpg",
-  img_tf_raquel_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_3.jpg",
-  img_dita_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_1.jpg",
-  img_dita_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_2.jpg",
-  img_dita_black_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_3.jpg",
-  img_silver_box_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_silver_box_1.jpg",
-  img_silver_eye_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_silver_eye_1.jpg",
-  img_maybach_blue_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_1.jpg.JPG",
-  img_maybach_blue_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_2.jpg.JPG",
-  img_maybach_blue_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_3.jpg.JPG",
-  img_maybach_blue_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_4.jpg.JPG",
-  img_bugatti_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_1.JPG",
-  img_bugatti_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_2.JPG",
-  img_bugatti_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_3.JPG",
-  img_bugatti_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_4.JPG",
-  img_lv_attitude_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_1.JPG",
-  img_lv_attitude_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_2.JPG",
-  img_lv_attitude_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_3.JPG",
-  img_lv_attitude_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_4.JPG",
-  img_gucci_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_1.JPG",
-  img_gucci_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_2.JPG",
-  img_gucci_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_3.JPG",
-  img_rayban_ferrari_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_1.JPG",
-  img_rayban_ferrari_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_2.JPG",
-  img_rayban_ferrari_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_3.JPG",
-  img_rayban_ferrari_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_4.JPG",
-  img_aedoll_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_1.JPG",
-  img_aedoll_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_2.JPG",
-  img_aedoll_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_3.JPG",
-  img_aedoll_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_4.JPG",
-  img_aedoll_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_5.JPG",
-  img_rayban_clear_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_1.JPG",
-  img_rayban_clear_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_2.JPG",
-  img_rayban_clear_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_3.JPG",
-  img_rayban_clear_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_4.JPG",
-  img_moscot_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_1.JPG",
-  img_moscot_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_2.JPG",
-  img_moscot_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_3.JPG",
-  img_armani_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_1.JPG",
-  img_armani_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_2.JPG",
-  img_armani_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_3.JPG",
-  img_armani_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_4.JPG",
-  img_tf_halfrim_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_1.JPG",
-  img_tf_halfrim_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_2.JPG",
-  img_tf_halfrim_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_3.JPG",
-  img_tf_halfrim_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_4.JPG",
-  img_bugatti_gold_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_1.JPG",
-  img_bugatti_gold_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_2.JPG",
-  img_bugatti_gold_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_3.JPG",
-  img_bugatti_gold_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_4.JPG",
-  img_maybach_gunmetal_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_1.JPG",
-  img_maybach_gunmetal_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_2.JPG",
-  img_maybach_gunmetal_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_3.JPG"
+  img_hd_lenses_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hd_lenses_1.webp",
+  img_hd_lenses_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hd_lenses_2.webp",
+  img_neo_solution_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_neo_solution_1.webp",
+  img_neo_solution_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_neo_solution_2.webp",
+  img_lv_cream_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_cream_1.webp",
+  img_lv_cream_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_cream_2.webp",
+  img_chanel_cc_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_1.webp",
+  img_chanel_cc_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_2.webp",
+  img_chanel_cc_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_3.webp",
+  img_chanel_cc_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_4.webp",
+  img_chanel_cc_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_5.webp",
+  img_chanel_cc_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_cc_6.webp",
+  img_maybach_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_1.webp",
+  img_maybach_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_2.webp",
+  img_maybach_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_3.webp",
+  img_maybach_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_4.webp",
+  img_maybach_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_5.webp",
+  img_maybach_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_6.webp",
+  img_chanel_dark_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_1.webp",
+  img_chanel_dark_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_2.webp",
+  img_chanel_dark_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_chanel_dark_3.webp",
+  img_octa_silver_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_1.webp",
+  img_octa_silver_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_2.webp",
+  img_octa_silver_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_3.webp",
+  img_octa_silver_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_4.webp",
+  img_octa_silver_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_5.webp",
+  img_octa_silver_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_octa_silver_6.webp",
+  img_prada_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_1.webp",
+  img_prada_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_2.webp",
+  img_prada_black_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_3.webp",
+  img_prada_black_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_4.webp",
+  img_prada_black_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_5.webp",
+  img_prada_black_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_black_6.webp",
+  img_hugo_boss_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_1.webp",
+  img_hugo_boss_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_2.webp",
+  img_hugo_boss_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_3.webp",
+  img_hugo_boss_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_4.webp",
+  img_hugo_boss_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_5.webp",
+  img_hugo_boss_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_hugo_boss_6.webp",
+  img_lv_rimless_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_1.webp",
+  img_lv_rimless_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_2.webp",
+  img_lv_rimless_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_3.webp",
+  img_lv_rimless_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_rimless_4.webp",
+  img_dita_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_1.webp",
+  img_dita_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_2.webp",
+  img_dita_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_3.webp",
+  img_dita_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_4.webp",
+  img_dita_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_5.webp",
+  img_dita_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_6.webp",
+  img_prada_white_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_1.webp",
+  img_prada_white_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_2.webp",
+  img_prada_white_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_3.webp",
+  img_prada_white_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_4.webp",
+  img_prada_white_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_5.webp",
+  img_prada_white_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_white_6.webp",
+  img_lv_white_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_1.webp",
+  img_lv_white_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_2.webp",
+  img_lv_white_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_3.webp",
+  img_lv_white_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_4.webp",
+  img_lv_white_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_white_5.webp",
+  img_lv_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_black_1.webp",
+  img_lv_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_black_2.webp",
+  img_cartier_av_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_av_1.webp",
+  img_prada_octa_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_1.webp",
+  img_prada_octa_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_2.webp",
+  img_prada_octa_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_3.webp",
+  img_prada_octa_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_4.webp",
+  img_prada_octa_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_5.webp",
+  img_prada_octa_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_prada_octa_6.webp",
+  img_matsuda_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_1.webp",
+  img_matsuda_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_2.webp",
+  img_matsuda_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_3.webp",
+  img_matsuda_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_4.webp",
+  img_matsuda_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_5.webp",
+  img_matsuda_6: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_matsuda_6.webp",
+  img_round_misc_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_round_misc_1.webp",
+  img_lv_blue_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_1.webp",
+  img_lv_blue_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_2.webp",
+  img_lv_blue_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_3.webp",
+  img_lv_blue_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_blue_4.webp",
+  img_cartier_ct_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_1.webp",
+  img_cartier_ct_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_2.webp",
+  img_cartier_ct_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_3.webp",
+  img_cartier_ct_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_cartier_ct_4.webp",
+  img_dg_2270_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_1.webp",
+  img_dg_2270_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_2.webp",
+  img_dg_2270_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_3.webp",
+  img_dg_2270_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dg_2270_4.webp",
+  img_tf_raquel_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_1.webp",
+  img_tf_raquel_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_2.webp",
+  img_tf_raquel_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_raquel_3.webp",
+  img_dita_black_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_1.webp",
+  img_dita_black_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_2.webp",
+  img_dita_black_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_dita_black_3.webp",
+  img_silver_box_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_silver_box_1.webp",
+  img_silver_eye_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_silver_eye_1.webp",
+  img_maybach_blue_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_1.jpg.webp",
+  img_maybach_blue_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_2.jpg.webp",
+  img_maybach_blue_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_3.jpg.webp",
+  img_maybach_blue_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_blue_4.jpg.webp",
+  img_bugatti_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_1.webp",
+  img_bugatti_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_2.webp",
+  img_bugatti_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_3.webp",
+  img_bugatti_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_4.webp",
+  img_lv_attitude_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_1.webp",
+  img_lv_attitude_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_2.webp",
+  img_lv_attitude_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_3.webp",
+  img_lv_attitude_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_lv_attitude_4.webp",
+  img_gucci_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_1.webp",
+  img_gucci_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_2.webp",
+  img_gucci_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_gucci_3.webp",
+  img_rayban_ferrari_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_1.webp",
+  img_rayban_ferrari_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_2.webp",
+  img_rayban_ferrari_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_3.webp",
+  img_rayban_ferrari_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_ferrari_4.webp",
+  img_aedoll_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_1.webp",
+  img_aedoll_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_2.webp",
+  img_aedoll_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_3.webp",
+  img_aedoll_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_4.webp",
+  img_aedoll_5: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_aedoll_5.webp",
+  img_rayban_clear_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_1.webp",
+  img_rayban_clear_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_2.webp",
+  img_rayban_clear_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_3.webp",
+  img_rayban_clear_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_rayban_clear_4.webp",
+  img_moscot_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_1.webp",
+  img_moscot_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_2.webp",
+  img_moscot_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_moscot_3.webp",
+  img_armani_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_1.webp",
+  img_armani_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_2.webp",
+  img_armani_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_3.webp",
+  img_armani_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_armani_4.webp",
+  img_tf_halfrim_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_1.webp",
+  img_tf_halfrim_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_2.webp",
+  img_tf_halfrim_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_3.webp",
+  img_tf_halfrim_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_tf_halfrim_4.webp",
+  img_bugatti_gold_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_1.webp",
+  img_bugatti_gold_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_2.webp",
+  img_bugatti_gold_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_3.webp",
+  img_bugatti_gold_4: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_bugatti_gold_4.webp",
+  img_maybach_gunmetal_1: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_1.webp",
+  img_maybach_gunmetal_2: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_2.webp",
+  img_maybach_gunmetal_3: "https://cdn.jsdelivr.net/gh/alsamawe2/kebler-2@main/images/img_maybach_gunmetal_3.webp"
 };
 
 
@@ -1297,7 +1303,7 @@ function renderCatBar(){
   bar.innerHTML=html;
 }
 function selCat(cat,el){
-  activeCat=cat;
+  activeCat=cat; pgLimit=20;
   document.querySelectorAll(".cat-btn").forEach(function(b){b.classList.remove("on");});
   if(el) el.classList.add("on");
   renderProducts();
@@ -1325,7 +1331,7 @@ function buildCard(p){
   var slides="";
   imgs.forEach(function(k,i){
     slides+="<div class='gal-slide"+(i===0?" on":"")+"'>"
-      +"<img src='"+imgUrl(k)+"' alt='"+p.name+"'>"
+      +"<img src='"+imgUrl(k)+"' alt='"+p.name+"' loading='lazy' decoding='async'>"
       +"</div>";
   });
   var dots="";
@@ -1375,6 +1381,7 @@ function buildCard(p){
       +"</div>"
     +"</div></div>";
 }
+var pgLimit=20;
 function renderProducts(){
   var grid=document.getElementById("pgrid"); if(!grid) return;
   var filtered=(activeCat==="all")?PRODUCTS:PRODUCTS.filter(function(p){return p.category===activeCat;});
@@ -1396,7 +1403,8 @@ function renderProducts(){
     });
   } else {
     grid.classList.remove("railed");
-    filtered.forEach(function(p){html+=buildCard(p);});
+    filtered.slice(0,pgLimit).forEach(function(p){html+=buildCard(p);});
+    if(filtered.length>pgLimit) html+="<button class='morebtn' onclick='pgLimit+=20;renderProducts()'>عرض المزيد ("+(filtered.length-pgLimit)+")</button>";
   }
   grid.innerHTML=html;
 }
@@ -1449,7 +1457,7 @@ function updateCartUI(){
   if(!cart.length){ci.innerHTML="<div class='cart-empty'><div>🛒</div><div>السلة فارغة</div></div>";return;}
   var html="";
   cart.forEach(function(c){
-    html+="<div class='ci-row'><img class='ci-img' src='"+imgUrl(c.mainImg)+"' alt='"+c.name+"'>"
+    html+="<div class='ci-row'><img class='ci-img' src='"+imgUrl(c.mainImg)+"' alt='"+c.name+"' loading='lazy' decoding='async'>"
       +"<div class='ci-info'><div class='ci-name'>"+c.name+"</div>"
       +(c.varLabel?"<div class='ci-var'>"+c.varLabel+"</div>":"")
       +"<div class='ci-price'>"+c.qty+" × "+fmt(c.price)+"</div></div>"
@@ -1914,7 +1922,7 @@ function buildHero(){
   var sl=document.getElementById("heroSlides"),dt=document.getElementById("heroDots"); if(!sl||!dt) return;
   var shtml="",dhtml="";
   HERO_KEYS.forEach(function(k,i){
-    shtml+="<div class='hero-slide"+(i===0?" on":"")+"' id='hs-"+i+"'><img src='"+imgUrl(k)+"' alt='hero'></div>";
+    shtml+="<div class='hero-slide"+(i===0?" on":"")+"' id='hs-"+i+"'><img src='"+imgUrl(k)+"' alt='hero'"+(i===0?" fetchpriority='high'":" loading='lazy'")+" decoding='async'></div>";
     dhtml+="<span class='hero-dot"+(i===0?" on":"")+"' onclick='goHero("+i+")'></span>";
   });
   sl.innerHTML=shtml; dt.innerHTML=dhtml;
@@ -1955,7 +1963,7 @@ function renderCatSide(){
   html+="<div class=\"cat-side-item soon\"><span>نظارات طبية</span><span class=\"cat-side-badge\">قريباً</span></div>";
   box.innerHTML=html;
 }
-function selCatSide(cat){ activeCat=cat; try{renderCatBar();}catch(e){} renderProducts(); closeCat(); window.scrollTo({top:0,behavior:"smooth"}); }
+function selCatSide(cat){ activeCat=cat; pgLimit=20; try{renderCatBar();}catch(e){} renderProducts(); closeCat(); window.scrollTo({top:0,behavior:"smooth"}); }
 function toggleCat(){ renderCatSide(); var s=document.getElementById("catSide"); var c=document.getElementById("catCov"); if(s)s.classList.add("on"); if(c)c.classList.add("on"); }
 function closeCat(){ var s=document.getElementById("catSide"); var c=document.getElementById("catCov"); if(s)s.classList.remove("on"); if(c)c.classList.remove("on"); }
 
