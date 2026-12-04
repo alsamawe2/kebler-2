@@ -27,7 +27,21 @@ const VARIANTS = { 3: { "60 ml": 6000, "130 ml": 10500 }, 24: { "ذهبي / عد
 function getPromos(env) { try { return JSON.parse(env.PROMO_CODES || "{}"); } catch { return {}; } }
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return { "Access-Control-Allow-Origin": allow, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+  return { "Access-Control-Allow-Origin": allow, "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type",
+           "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+}
+
+// ── حماية من الإغراق (spam) ──
+// 1) ربط Cloudflare Rate Limiting (ORDER_LIMIT) إن وُجد في wrangler.jsonc
+// 2) وإلا حدّ بسيط داخل الذاكرة لكل IP (أفضل جهد)
+const _hits = new Map();
+async function limited(env, request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (env.ORDER_LIMIT) { try { const { success } = await env.ORDER_LIMIT.limit({ key: ip }); return !success; } catch {} }
+  const now = Date.now(), arr = (_hits.get(ip) || []).filter(t => now - t < 60000);
+  arr.push(now); _hits.set(ip, arr);
+  if (_hits.size > 5000) _hits.clear();
+  return arr.length > 8;                                   // 8 طلبات/دقيقة لكل IP
 }
 function json(data, origin, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", ...cors(origin) } });
@@ -67,8 +81,11 @@ export default {
     if (request.method === "GET") return new Response("Kepler order API ✓", { headers: { "Content-Type": "text/plain" } });
     if (request.method !== "POST") return json({ ok: false, error: "method" }, origin, 405);
 
+    if (await limited(env, request)) return json({ ok:false, error:"rate" }, origin, 429);
+    if (Number(request.headers.get("Content-Length") || 0) > 20000) return json({ ok:false, error:"too large" }, origin, 413);
     let body;
     try { body = await request.json(); } catch { return json({ ok:false, error:"bad json" }, origin, 400); }
+    if (!body || typeof body !== "object") return json({ ok:false, error:"bad json" }, origin, 400);
     const PROMO_CODES = getPromos(env);
 
     // ── التحقق من كود خصم (يتطلب تسجيل دخول) ──
@@ -87,7 +104,7 @@ export default {
 
     // ── استلام طلب ──
     if (url.pathname.endsWith("/order")) {
-      const items = Array.isArray(body.items) ? body.items : [];
+      const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
       const name  = String(body.name  || "").trim().slice(0,80);
       const phone = String(body.phone || "").trim().slice(0,30);
       const addr  = String(body.addr  || "").trim().slice(0,200);
@@ -111,7 +128,7 @@ export default {
       const lineTexts = items.map((it, i) => {
         const id = parseInt(it.id, 10);
         const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
-        const variant = it.variant ? String(it.variant) : "";
+        const variant = it.variant ? String(it.variant).slice(0, 60) : "";
         let unit;
         if (VARIANTS[id] && variant && VARIANTS[id][variant] != null) unit = VARIANTS[id][variant];
         else if (PRICES[id] != null) unit = PRICES[id];
@@ -132,7 +149,7 @@ export default {
 
       const orderNum = Date.now().toString().slice(-6);
       const PAY_LABELS = { cash: "الدفع عند الاستلام", zain: "زين كاش (تحويل مسبق — بانتظار الإيصال)" };
-      const payLabel = PAY_LABELS[body.payMethod] || body.payMethod || "—";
+      const payLabel = PAY_LABELS[body.payMethod] || String(body.payMethod || "—").slice(0, 30);
       let msg = "🛍 طلب جديد #"+orderNum+" — كيبلر للبصريات\n━━━━━━━━━━━━━━━\n"
         + lineTexts.join("\n") + "\n━━━━━━━━━━━━━━━\n"
         + discountLine + "\n"
