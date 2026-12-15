@@ -792,6 +792,8 @@ body.has-next .foot{padding-bottom:6.5rem;}
 .fl-bdg.g{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(110,231,183,.4);}
 .fl-bdg.v{background:rgba(139,92,246,.2);color:#d8b4fe;border:1px solid rgba(196,181,253,.4);}
 .fl-bdg.r{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(253,164,175,.4);}
+.fl-bdg.d{background:#1e293b;color:#e2e8f0;border:1px solid rgba(226,232,240,.3);}
+.fl-bdg.b{background:rgba(37,99,235,.25);color:#bfdbfe;border:1px solid rgba(147,197,253,.45);}
 .fl-bdg.a{background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(253,230,138,.4);}
 .fl-opt-d{font-size:.76rem;color:var(--muted);line-height:1.75;margin:.4rem 0 .55rem;}
 .fl-opt-p{font-size:.9rem;font-weight:900;color:var(--amb);}
@@ -1676,6 +1678,21 @@ function closeCheckout(){ closeFlow(); }
 
 /* ─── خطوات الطلب ─── */
 var flOpen=false, flStep=1, lensChoice="sun", flDone=null;
+const LENS_OPTS=[
+  {id:101,name:"عدسات فوتو بلوكات (عدسات حماية)",badge:"<span class='fl-bdg g'>الأكثر طلباً 🔥</span>",price:20000,
+   desc:"مثالية للاستخدام اليومي. فلتر حماية من الشاشات. التقليل من وهج الضوء. الحماية من الأشعة فوق البنفسجية"},
+  {id:102,name:"عدسات فوتوكرومك",badge:"<span class='fl-bdg d'>في الليل والنهار</span>",price:30000,
+   desc:"عدسات طبية يتغير لونها تلقائيًا وتتحول إلى لون داكن عند التعرض للشمس وتعود شفافة عند الانتقال إلى الظل أو الداخل."},
+  {id:103,name:"عدسات LTL الإيطالية",badge:"<span class='fl-bdg r'>الخيار المثالي</span>",price:80000,
+   desc:"عدسات إيطالية مثالية لمستخدمي الشاشات لساعات طويلة. مقاومة للخدش. التقليل من تشكل الضباب. التقليل من وهج الضوء. الحماية من الأشعة فوق البنفسجية (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"},
+  {id:104,name:"عدسات Zeiss الألمانية",badge:"<span class='fl-bdg b'>جودة ألمانية 🏆</span>",price:200000,
+   desc:"أعلى جودة عدسات في العالم - تقنية BlueGuard الألمانية لأقصى حماية وراحة. مقاومة عالية للخدش. التقليل من تشكل الضباب. مقاومة للانعكاسات. منطقة رؤية واسعة باستخدام 700 نقطة بؤرية. مقاومة للبقع والغبار. رقيقة وخفيفة الوزن. حماية من الأشعة فوق البنفسجية. ضمان لمدة 12 شهر (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"},
+  {id:105,name:"عدسات Transitions",badge:"<span class='fl-bdg a'>حماية مزدوجة ☀️</span>",price:220000,
+   desc:"نظارة واحدة لكل الظروف تتلون بسرعة فائقة عند التعرض لأشعة الشمس وتعود شفافة بالداخل خلال دقائق. حماية من الشاشات. حماية من الأشعة فوق البنفسجية (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"}
+];
+function lensSel(){ return LENS_OPTS.find(function(l){return l.id===lensChoice;})||null; }
+function sunQty(){ return cart.reduce(function(s,c){var p=prodOf(c.id);return s+((p&&p.category==="نظارات شمسية")?c.qty:0);},0); }
+function lensTotal(){ var l=cartHasSun()?lensSel():null; return l?l.price*sunQty():0; }
 var F={name:"",phone:"",gov:"",addr:"",notes:""};
 var RX={od:{sph:"",cyl:"",axis:""},os:{sph:"",cyl:"",axis:""}}, rxLoaded=false;
 const GOVS=["بغداد","البصرة","نينوى","أربيل","السليمانية","دهوك","كركوك","النجف","كربلاء","بابل","ذي قار","القادسية","ميسان","واسط","صلاح الدين","ديالى","الأنبار","المثنى","حلبجة"];
@@ -1713,19 +1730,19 @@ function goStep(n,back){
 function flowNext(){
   if(flDone){ closeFlow(); return; }
   if(flStep===1){ goStep(step2Needed()?2:3); return; }
-  if(flStep===2){ if(lensChoice==="rx") readRx(); goStep(3); return; }
+  if(flStep===2){ if(lensChoice!=="sun") readRx(); goStep(3); return; }
   placeOrder();
 }
 function flowBack(){
   if(flDone){ closeFlow(); return; }
   if(flStep===3){ goStep(step2Needed()?2:1,true); return; }
-  if(flStep===2){ if(lensChoice==="rx") readRx(); goStep(1,true); return; }
+  if(flStep===2){ if(lensChoice!=="sun") readRx(); goStep(1,true); return; }
   closeFlow();
 }
 function stepClick(n){
   if(flDone||n>=flStep) return;
   if(n===2&&!step2Needed()) n=1;
-  if(flStep===2&&lensChoice==="rx") readRx();
+  if(flStep===2&&lensChoice!=="sun") readRx();
   goStep(n,true);
 }
 
@@ -1794,13 +1811,15 @@ function viewLenses(){
   if(cartHasSun()){
     h+="<div class='fl-h'><span class='dot'></span>اختار العدسات</div>"
       +"<div class='fl-sub'>النظارة تجيك بعدساتها الشمسية الأصلية، أو نحوّلها لنظارة طبية على مقاس عيونك.</div>";
-    h+=optCard("sun","شمسية كما هي","<span class='fl-bdg g'>الأكثر طلباً 🔥</span>",
+    h+=optCard("sun","شمسية كما هي","<span class='fl-bdg g'>بدون إضافة</span>",
       "عدسات شمسية أصلية مثل الصور بالضبط، حماية كاملة من أشعة الشمس وتقليل الوهج.",
-      ["UV400","بدون تكلفة إضافية","تجهيز فوري"],"<span class='fl-opt-p free'>مشمولة بالسعر</span>");
-    h+=optCard("rx","تحويلها إلى نظارة طبية","<span class='fl-bdg v'>حسب فحصك 🩺</span>",
-      "نركّب عدسات طبية على نفس الإطار حسب فحص عيونك. نتواصل وياك قبل التجهيز ونأكد نوع العدسة والسعر.",
-      ["على مقاس عيونك","تأكيد السعر قبل التجهيز"],"<span class='fl-opt-p'>السعر حسب الفحص</span>");
-    if(lensChoice==="rx") h+=rxBlock();
+      ["UV400","تجهيز فوري"],"<span class='fl-opt-p free'>مشمولة بالسعر</span>");
+    h+="<div class='fl-h' style='font-size:.95rem;margin-top:1.1rem'><span class='dot'></span>أو حوّلها لنظارة طبية 🩺</div>"
+      +"<div class='fl-sub'>اختار نوع العدسة الطبية وانركّبها على نفس الإطار حسب فحص عيونك"+(sunQty()>1?" (السعر لكل نظارة)":"")+".</div>";
+    LENS_OPTS.forEach(function(l){
+      h+=optCard(l.id,l.name,l.badge,l.desc,[],"<span class='fl-opt-p'>+ "+fmt(l.price,false)+"</span>");
+      if(lensChoice===l.id) h+=rxBlock();
+    });
   }
   if(cartHasCL()){
     var sol=prodOf(3);
@@ -1820,14 +1839,15 @@ function viewLenses(){
 }
 function optCard(val,title,badge,desc,feats,price){
   var f=""; feats.forEach(function(x){f+="<span>"+x+"</span>";});
-  return "<button class='fl-opt"+(lensChoice===val?" sel":"")+"' onclick=\"pickLens('"+val+"')\"><span class='fl-ck'>✓</span>"
+  var arg=(typeof val==="number")?val:"'"+val+"'";
+  return "<button class='fl-opt"+(lensChoice===val?" sel":"")+"' onclick=\"pickLens("+arg+")\"><span class='fl-ck'>✓</span>"
     +"<div class='fl-opt-t'>"+title+" "+badge+"</div><div class='fl-opt-d'>"+desc+"</div>"
-    +"<div class='fl-opt-feat'>"+f+"</div>"+price+"</button>";
+    +(f?"<div class='fl-opt-feat'>"+f+"</div>":"")+price+"</button>";
 }
 function pickLens(v){
-  if(lensChoice==="rx") readRx();
+  if(lensChoice!=="sun") readRx();
   lensChoice=v;
-  if(v==="rx"&&!rxLoaded){
+  if(v!=="sun"&&!rxLoaded){
     rxLoaded=true;
     var s=getRx();
     if(s){ ["od","os"].forEach(function(e){["sph","cyl","axis"].forEach(function(k){ if(s[e]&&s[e][k]!=null) RX[e][k]=String(s[e][k]); });}); }
@@ -1859,7 +1879,7 @@ function flToggleSol(i){
   var ex=cart.find(function(c){return c.key===key;});
   if(ex) cart=cart.filter(function(c){return c.key!==key;});
   else { cart.push({id:3,name:sol.name,key:key,qty:1,price:v.price,varLabel:v.name,mainImg:sol.imgs[0]||""}); toast("✓ أُضيف "+v.name+" محلول"); }
-  if(lensChoice==="rx") readRx();
+  if(lensChoice!=="sun") readRx();
   var b=document.getElementById("flBody"), y=b?b.scrollTop:0;
   updateCartUI(); renderFlow(); if(b) b.scrollTop=y;
 }
@@ -1896,14 +1916,15 @@ function flPay(m){
 }
 function renderSummary(){
   var el=document.getElementById("flSum"); if(!el) return;
-  var total=cartSum();
+  var total=cartSum()+lensTotal();
   var h="<div class='fl-sum-h'>🧾 ملخص الطلب</div>";
   cart.forEach(function(c){
     h+="<div class='fl-row'><span>"+esc(c.name)+(c.varLabel?" ("+esc(c.varLabel)+")":"")+(c.qty>1?" ×"+c.qty:"")+"</span><span>"+fmt(c.price*c.qty,false)+"</span></div>";
   });
   if(cartHasSun()){
-    h+=lensChoice==="rx"
-      ?"<div class='fl-row'><span>العدسات (تحويل لطبية)</span><span>حسب الفحص</span></div>"
+    var ls=lensSel(), sq=sunQty();
+    h+=ls
+      ?"<div class='fl-row'><span>العدسات ("+ls.name+")"+(sq>1?" ×"+sq:"")+"</span><span>+ "+fmt(ls.price*sq,false)+"</span></div>"
       :"<div class='fl-row'><span>العدسات (شمسية أصلية)</span><span class='free'>مشمولة</span></div>";
   }
   h+="<div class='fl-row'><span>التوصيل</span><span class='free'>مجاني</span></div>";
@@ -1913,7 +1934,7 @@ function renderSummary(){
     total-=disc;
   }
   h+="<div class='fl-tot'><span>الإجمالي "+(payMethod==="zain"?"(زين كاش)":"(الدفع عند الاستلام)")+"</span><span>"+fmt(total,false)+"</span></div>";
-  if(cartHasSun()&&lensChoice==="rx") h+="<div class='fl-note' style='margin-top:.6rem'>* سعر العدسات الطبية يُضاف بعد ما نأكده وياك</div>";
+  if(cartHasSun()&&lensSel()) h+="<div class='fl-note' style='margin-top:.6rem'>🩺 نتواصل وياك لتأكيد الفحص قبل تجهيز العدسات</div>";
   el.innerHTML=h;
 }
 function selPay(m){ if(m==="cash"||m==="zain") flPay(m); }
@@ -1955,7 +1976,9 @@ function placeOrder(){
   if(!isIraqiPhone(phone)) return flBad("flPhone","رقم الهاتف لازم 11 رقم ويبدأ بـ 07 📞");
   if(!F.gov) return flBad("flGov","اختار محافظتك 📍");
   var items=cart.map(function(c){return {id:c.id,qty:c.qty,variant:c.varLabel||"",name:c.name,price:c.price};});
-  var rx=cartHasSun()&&lensChoice==="rx";
+  var ls=cartHasSun()?lensSel():null;
+  if(ls) items.push({id:ls.id,qty:sunQty(),variant:"",name:ls.name,price:ls.price});
+  var rx=!!ls;
   var addr=F.gov+((F.addr||"").trim()?" — "+F.addr.trim():"");
   var payload={items:items,promo:appliedPromo?appliedPromo.code:"",token:(user&&user.token)?user.token:"",
     name:name,phone:phone,addr:addr,notes:(F.notes||"").trim().slice(0,200),payMethod:payMethod,rx:rx};
