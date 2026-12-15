@@ -656,6 +656,242 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 @keyframes kshim{to{background-position:-200% 0}}
 .morebtn{display:block;margin:14px auto;padding:10px 22px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.gal-slide img,.ci-img{animation:none}}
+/* ─── اختيار المنتج من الكتالوج ─── */
+.pcheck{position:absolute;top:9px;left:9px;z-index:6;width:28px;height:28px;border-radius:50%;
+  background:var(--grad);color:#fff;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px rgba(10,12,18,.65),0 6px 16px rgba(139,92,246,.55);
+  transform:scale(0);transition:transform .4s var(--ease);}
+.pcard.in-cart{border-color:rgba(167,139,250,.9);
+  box-shadow:0 0 0 1px rgba(167,139,250,.55),0 16px 44px rgba(139,92,246,.25);}
+.pcard.in-cart .pcheck{transform:scale(1);}
+.pcard.in-cart .gal-expand{left:44px;}
+.p-offer{display:inline-flex;align-items:center;gap:4px;width:fit-content;margin-top:2px;
+  font-size:.63rem;font-weight:800;color:#fecdd3;padding:3px 9px;border-radius:9px;
+  background:linear-gradient(90deg,rgba(244,63,94,.22),rgba(251,146,60,.14));
+  border:1px solid rgba(251,113,133,.45);animation:offerGlow 2.4s ease-in-out infinite;}
+@keyframes offerGlow{0%,100%{box-shadow:0 0 0 rgba(244,63,94,0)}50%{box-shadow:0 0 16px rgba(244,63,94,.35)}}
+.pcard.has-offer .p-old{font-size:.74rem;color:#fda4af;text-decoration-color:#f43f5e;text-decoration-thickness:2px;}
+
+/* ─── شريط "التالي" في المتجر ─── */
+.nextbar{position:fixed;left:50%;bottom:18px;z-index:96;transform:translate(-50%,160%);
+  width:min(560px,calc(100% - 22px));display:flex;align-items:center;gap:.65rem;
+  padding:.5rem .5rem .5rem .85rem;border-radius:20px;
+  background:rgba(15,18,27,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(139,92,246,.45);
+  box-shadow:0 20px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .5s var(--ease);}
+.nextbar.on{transform:translate(-50%,0);}
+.nb-thumbs{display:flex;flex-shrink:0;}
+.nb-thumbs img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#1b2030;
+  border:2px solid #0f121b;margin-left:-12px;}
+.nb-thumbs img:last-child{margin-left:0;}
+.nb-info{flex:1;min-width:0;line-height:1.3;}
+.nb-info b{display:block;font-size:.8rem;font-weight:800;color:#fff;}
+.nb-info small{font-size:.74rem;color:var(--amb);font-weight:900;}
+.nb-btn{border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:900;font-size:.82rem;color:#fff;
+  background:var(--grad);padding:.78rem 1.05rem;border-radius:15px;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(139,92,246,.45);transition:transform .25s var(--ease);}
+.nb-btn:active{transform:scale(.97);}
+body.has-next .foot{padding-bottom:6.5rem;}
+@media(max-width:768px){
+  .nextbar{bottom:calc(70px + env(safe-area-inset-bottom));}
+  body.has-next .toast{bottom:156px;}
+  body.has-next .foot{padding-bottom:10.5rem;}
+}
+@media(max-width:380px){.nb-btn{font-size:.74rem;padding:.72rem .8rem;}.nb-thumbs img{width:32px;height:32px;}}
+
+/* ─── خطوات الطلب ─── */
+.flow{position:fixed;inset:0;z-index:300;background:
+    radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.13),transparent 60%),
+    radial-gradient(700px 420px at 0% 110%,rgba(6,182,212,.09),transparent 60%),var(--bg);
+  display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(22px);
+  transition:opacity .35s,transform .5s var(--ease),visibility .35s;}
+.flow.on{opacity:1;visibility:visible;transform:none;}
+.fl-top{flex-shrink:0;padding:.7rem 1rem .85rem;
+  background:linear-gradient(180deg,#141828,#0e111a);border-bottom:1px solid rgba(139,92,246,.3);
+  box-shadow:0 12px 34px rgba(0,0,0,.4);}
+.fl-brand{display:flex;align-items:center;justify-content:space-between;max-width:620px;margin:0 auto;}
+.fl-logo{display:flex;align-items:center;gap:.6rem;}
+.fl-logo-ic{width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;box-shadow:0 0 0 3px rgba(139,92,246,.25),0 6px 18px rgba(139,92,246,.45);}
+.fl-logo b{display:block;font-size:1.02rem;font-weight:900;line-height:1.15;
+  background:linear-gradient(120deg,#e9d5ff,#a5f3fc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.fl-logo small{font-size:.63rem;color:var(--amb);font-weight:700;}
+.fl-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.05);
+  color:#fff;font-size:1rem;cursor:pointer;transition:all .2s;}
+.fl-x:hover{background:rgba(244,63,94,.25);border-color:rgba(244,63,94,.5);}
+.fl-steps{display:flex;align-items:center;gap:.45rem;max-width:430px;margin:.8rem auto 0;}
+.fl-st{display:flex;align-items:center;gap:.38rem;flex-shrink:0;background:none;border:none;padding:0;
+  font-family:'Cairo',sans-serif;font-size:.76rem;font-weight:800;color:var(--muted);cursor:default;}
+.fl-st i{font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:900;border:1.5px solid rgba(255,255,255,.2);transition:all .35s var(--ease);}
+.fl-st.act{color:#fff;}
+.fl-st.act i{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.24);}
+.fl-st.done{color:#c4b5fd;cursor:pointer;}
+.fl-st.done i{border-color:#a78bfa;color:#c4b5fd;background:rgba(139,92,246,.12);}
+.fl-line{flex:1;height:2px;min-width:14px;border-radius:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;}
+.fl-line::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:right;
+  transition:transform .5s var(--ease);}
+.fl-line.done::after{transform:scaleX(1);}
+.fl-body{flex:1;overflow-y:auto;padding:1.15rem 1rem 8rem;-webkit-overflow-scrolling:touch;}
+.fl-wrap{max-width:620px;margin:0 auto;animation:flIn .45s var(--ease);}
+.fl-wrap.back{animation-name:flInBack;}
+@keyframes flIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes flInBack{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.fl-h{display:flex;align-items:center;gap:.55rem;font-size:1.08rem;font-weight:900;color:#fff;margin:.5rem 0 .85rem;}
+.fl-h .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(139,92,246,.8);}
+.fl-sub{font-size:.76rem;color:var(--muted);margin:-.5rem 0 .9rem;line-height:1.7;}
+.fl-card{background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);border-radius:20px;
+  padding:1rem;margin-bottom:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+
+/* المنتجات المختارة */
+.fl-item{display:flex;align-items:center;gap:.8rem;padding:.75rem;border-radius:18px;margin-bottom:.6rem;
+  background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);}
+.fl-item img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#1b2030;}
+.fl-item-info{flex:1;min-width:0;}
+.fl-item-info b{display:block;font-size:.88rem;font-weight:800;color:#fff;line-height:1.3;}
+.fl-item-info small{display:block;font-size:.7rem;color:var(--cyn);margin-top:1px;}
+.fl-item-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.45rem;}
+.fl-qty{display:flex;align-items:center;gap:.15rem;background:#0f121b;border:1px solid var(--border);border-radius:11px;padding:2px;}
+.fl-qty button{width:28px;height:28px;border:none;border-radius:9px;background:none;color:#fff;font-size:1rem;cursor:pointer;font-family:'Cairo',sans-serif;}
+.fl-qty button:active{background:rgba(139,92,246,.3);}
+.fl-qty span{min-width:20px;text-align:center;font-weight:900;font-size:.82rem;}
+.fl-price{font-weight:900;color:var(--amb);font-size:.92rem;white-space:nowrap;}
+.fl-price s{display:block;font-size:.66rem;color:#fda4af;font-weight:600;}
+.fl-rm{background:none;border:none;color:#fda4af;font-size:.7rem;font-family:'Cairo',sans-serif;cursor:pointer;padding:0;margin-top:2px;}
+.fl-more{width:100%;padding:.85rem;border-radius:16px;border:1.5px dashed rgba(167,139,250,.45);background:rgba(139,92,246,.06);
+  color:#c4b5fd;font-family:'Cairo',sans-serif;font-weight:800;font-size:.84rem;cursor:pointer;transition:all .2s;}
+.fl-more:hover{background:rgba(139,92,246,.14);}
+
+/* شريط "اللي اخترته" */
+.fl-picked{display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;border-radius:18px;margin-bottom:1rem;
+  background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);}
+.fl-picked-imgs{display:flex;flex-shrink:0;}
+.fl-picked-imgs img{width:52px;height:52px;border-radius:13px;object-fit:cover;background:#1b2030;border:2px solid #131722;margin-left:-14px;}
+.fl-picked-imgs img:last-child{margin-left:0;}
+.fl-picked-txt{flex:1;min-width:0;line-height:1.35;}
+.fl-picked-txt small{font-size:.68rem;color:var(--muted);}
+.fl-picked-txt b{display:block;font-size:.84rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fl-chg{border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;
+  padding:.42rem .85rem;font-family:'Cairo',sans-serif;font-size:.74rem;font-weight:800;cursor:pointer;}
+
+/* بطاقات الخيارات */
+.fl-opt{position:relative;display:block;width:100%;text-align:right;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--txt);
+  padding:1rem 1rem .9rem;border-radius:20px;margin-bottom:.75rem;
+  background:linear-gradient(165deg,#191e2e,#131722);border:1.5px solid var(--border);
+  transition:border-color .3s,background .3s,box-shadow .3s,transform .25s var(--ease);}
+.fl-opt:hover{border-color:rgba(167,139,250,.45);}
+.fl-opt:active{transform:scale(.99);}
+.fl-opt.sel{border-color:#a78bfa;background:linear-gradient(165deg,rgba(139,92,246,.18),rgba(6,182,212,.07) 70%,#131722);
+  box-shadow:0 12px 34px rgba(139,92,246,.2);}
+.fl-ck{position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:900;color:transparent;transition:all .3s var(--ease);}
+.fl-opt.sel .fl-ck{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(139,92,246,.55);}
+.fl-opt-t{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding-left:34px;font-size:.98rem;font-weight:900;color:#fff;}
+.fl-bdg{font-size:.6rem;font-weight:800;padding:2px 9px;border-radius:9px;white-space:nowrap;}
+.fl-bdg.g{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(110,231,183,.4);}
+.fl-bdg.v{background:rgba(139,92,246,.2);color:#d8b4fe;border:1px solid rgba(196,181,253,.4);}
+.fl-bdg.r{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(253,164,175,.4);}
+.fl-bdg.a{background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(253,230,138,.4);}
+.fl-opt-d{font-size:.76rem;color:var(--muted);line-height:1.75;margin:.4rem 0 .55rem;}
+.fl-opt-p{font-size:.9rem;font-weight:900;color:var(--amb);}
+.fl-opt-p.free{color:#34d399;}
+.fl-opt-feat{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.15rem 0 .55rem;}
+.fl-opt-feat span{font-size:.64rem;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:2px 8px;}
+
+/* جدول الفحص */
+.fl-rx{margin:-.25rem 0 .85rem;padding:.9rem;border-radius:18px;border:1px solid rgba(167,139,250,.35);
+  background:rgba(139,92,246,.07);animation:flIn .35s var(--ease);}
+.fl-rx-t{font-size:.8rem;font-weight:900;color:#fff;margin-bottom:.2rem;}
+.fl-rx-n{font-size:.68rem;color:var(--muted);margin-bottom:.7rem;line-height:1.6;}
+.fl-rx-g{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:.4rem .45rem;align-items:center;}
+.fl-rx-g .h{font-size:.66rem;font-weight:800;color:var(--muted);text-align:center;}
+.fl-rx-g .e{font-size:.72rem;font-weight:800;color:#c4b5fd;white-space:nowrap;}
+.fl-rx-g input{width:100%;min-width:0;padding:.55rem .3rem;text-align:center;border-radius:10px;border:1px solid var(--border);
+  background:#0f121b;color:#fff;font-family:'Cairo',sans-serif;font-size:.82rem;outline:none;direction:ltr;}
+.fl-rx-g input:focus{border-color:var(--vio);}
+
+/* بيانات التوصيل */
+.fl-f{margin-bottom:.8rem;}
+.fl-f:last-child{margin-bottom:0;}
+.fl-f label{display:block;font-size:.76rem;font-weight:800;color:#e2e8f0;margin-bottom:.32rem;}
+.fl-f label em{font-style:normal;color:#f87171;margin-right:2px;}
+.fl-f label small{font-weight:600;color:var(--muted);}
+.fl-in{width:100%;padding:.82rem .95rem;border-radius:14px;border:1px solid var(--border);background:#0f121b;color:#fff;
+  font-family:'Cairo',sans-serif;font-size:.86rem;outline:none;transition:border-color .25s,box-shadow .25s;}
+.fl-in::placeholder{color:#5b6476;}
+.fl-in:focus{border-color:var(--vio);box-shadow:0 0 0 4px rgba(139,92,246,.16);}
+.fl-in.bad{border-color:#f43f5e;box-shadow:0 0 0 4px rgba(244,63,94,.14);}
+select.fl-in{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:14px 50%;background-size:12px 8px;background-repeat:no-repeat;padding-left:2.2rem;}
+select.fl-in option{background:#141824;}
+.fl-pays{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+.fl-pay{position:relative;text-align:right;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--txt);
+  padding:.8rem .85rem;border-radius:16px;border:1.5px solid var(--border);background:#0f121b;transition:all .25s;}
+.fl-pay.sel{border-color:#a78bfa;background:rgba(139,92,246,.12);}
+.fl-pay b{display:block;font-size:.84rem;font-weight:900;color:#fff;}
+.fl-pay small{font-size:.66rem;color:var(--muted);line-height:1.5;}
+.fl-pay .fl-ck{top:10px;left:10px;width:20px;height:20px;font-size:.6rem;}
+.fl-pay.sel .fl-ck{background:var(--grad);border-color:transparent;color:#fff;}
+.fl-promo{display:flex;gap:.45rem;}
+.fl-promo .fl-in{flex:1;}
+.fl-promo button{border:1px solid rgba(167,139,250,.5);background:rgba(139,92,246,.15);color:#e9d5ff;border-radius:14px;
+  padding:0 1rem;font-family:'Cairo',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;}
+.fl-promo-msg{font-size:.72rem;margin-top:.35rem;min-height:1em;}
+.fl-promo-msg.ok{color:#34d399;} .fl-promo-msg.err{color:#fda4af;}
+
+/* ملخص الطلب */
+.fl-sum-h{display:flex;align-items:center;gap:.45rem;font-weight:900;font-size:.95rem;color:#fff;margin-bottom:.6rem;}
+.fl-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;font-size:.8rem;color:var(--muted);padding:.32rem 0;}
+.fl-row span:last-child{color:#fff;font-weight:800;white-space:nowrap;}
+.fl-row .free{color:#34d399!important;}
+.fl-row .disc{color:#34d399!important;}
+.fl-tot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.55rem;padding-top:.75rem;
+  border-top:1px dashed rgba(255,255,255,.16);font-size:.92rem;font-weight:900;color:#fff;}
+.fl-tot span:last-child{font-size:1.15rem;color:var(--amb);text-shadow:0 0 20px rgba(251,191,36,.3);white-space:nowrap;}
+.fl-note{text-align:center;font-size:.7rem;color:var(--muted);margin:.2rem 0 .4rem;}
+
+/* الأزرار السفلية */
+.fl-foot{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem calc(.85rem + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(10,12,18,0),rgba(10,12,18,.94) 38%);pointer-events:none;}
+.fl-foot-in{max-width:620px;margin:0 auto;display:flex;gap:.55rem;pointer-events:auto;}
+.fl-back{width:56px;flex-shrink:0;border-radius:16px;border:1px solid var(--border);background:#161b29;color:#fff;
+  font-size:1.25rem;cursor:pointer;transition:all .2s;}
+.fl-back:hover{border-color:rgba(167,139,250,.5);}
+.fl-next{flex:1;display:flex;align-items:center;justify-content:center;gap:.55rem;border:none;cursor:pointer;
+  padding:1rem;border-radius:16px;font-family:'Cairo',sans-serif;font-weight:900;font-size:.98rem;color:#fff;
+  background:var(--grad);background-size:160% 100%;box-shadow:0 14px 34px rgba(139,92,246,.45);
+  transition:transform .25s var(--ease),box-shadow .25s,background-position .5s;}
+.fl-next:hover{background-position:100% 0;box-shadow:0 18px 40px rgba(139,92,246,.55);}
+.fl-next:active{transform:scale(.98);}
+.fl-next:disabled{opacity:.65;cursor:wait;}
+
+/* تم الطلب */
+.fl-done{text-align:center;padding:1.4rem .4rem 0;}
+.fl-done-ic{width:92px;height:92px;margin:.6rem auto 1.1rem;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff;
+  box-shadow:0 0 0 10px rgba(139,92,246,.14),0 0 0 22px rgba(139,92,246,.06),0 18px 50px rgba(139,92,246,.5);
+  animation:donePop .7s var(--ease);}
+@keyframes donePop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.fl-done h2{font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:.3rem;}
+.fl-done p{font-size:.84rem;color:var(--muted);line-height:1.8;}
+.fl-done .num{display:inline-block;margin:.7rem 0 1rem;padding:.35rem 1rem;border-radius:12px;
+  background:rgba(139,92,246,.14);border:1px solid rgba(167,139,250,.4);color:#e9d5ff;font-weight:900;letter-spacing:.06em;}
+.fl-zain{margin:1rem 0;padding:1rem;border-radius:18px;text-align:center;font-size:.82rem;line-height:1.9;
+  background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);}
+.fl-zain b{display:block;font-size:1.35rem;color:var(--amb);letter-spacing:.08em;direction:ltr;}
+
+/* أزرار عارض الصور */
+.lb-actions{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:502;
+  display:flex;gap:.55rem;width:min(460px,calc(100% - 28px));}
+.lb-pick{flex:1.7;border:none;cursor:pointer;border-radius:15px;padding:.9rem;font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:.9rem;color:#fff;background:var(--grad);box-shadow:0 12px 30px rgba(139,92,246,.5);}
+.lb-other{flex:1;cursor:pointer;border-radius:15px;padding:.9rem;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:.86rem;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);}
+.lb-ov .lb-dots{bottom:118px;}
+.lb-ov .lb-counter{bottom:84px;}
+.lb-ov .lb-img{max-height:72vh;}
 </style>
 </head>
 <body>
@@ -714,88 +950,31 @@ CHANEL &nbsp;◆&nbsp; LOUIS VUITTON &nbsp;◆&nbsp; CARTIER &nbsp;◆&nbsp; RAY
   <div class="cat-side-list" id="catSideList"></div>
 </div>
 
-<!-- CART DRAWER -->
-<div class="cov" id="cartCov" onclick="closeCart()"></div>
-<div class="cart-drawer" id="cartDrawer">
-  <div class="cart-head">
-    <h3>🛒 سلة المشتريات</h3>
-    <button class="xbtn" onclick="closeCart()">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="cart-total"><span>المجموع</span><span id="cartTotal">0 د.ع</span></div>
-    <button class="checkout-btn" onclick="openCheckout()">متابعة الطلب ←</button>
-  </div>
+<!-- NEXT BAR (المتجر) -->
+<div class="nextbar" id="nextBar">
+  <div class="nb-thumbs" id="nbThumbs"></div>
+  <div class="nb-info"><b id="nbCount"></b><small id="nbTotal"></small></div>
+  <button class="nb-btn" id="nbBtn" onclick="openFlow(2)"></button>
 </div>
 
-<!-- CHECKOUT MODAL -->
-<div class="modal-ov" id="checkoutModal">
-  <div class="modal-box">
-    <div class="modal-title">
-      <span>إتمام الطلب</span>
-      <button class="xbtn" onclick="closeCheckout()">✕</button>
-    </div>
-    <div id="ordSummary"></div>
-    <div class="field-group">
-      <label>الاسم الكريم</label>
-      <input id="custName" type="text" placeholder="اكتب اسمك هنا">
-    </div>
-    <div class="field-group">
-      <label>رقم الهاتف</label>
-      <input id="custPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="07xxxxxxxxx" oninput="digitsOnly11(this)">
-    </div>
-    <div class="field-group">
-      <label>العنوان</label>
-      <input id="custAddr" type="text" placeholder="المحافظة / المنطقة">
-    </div>
-    <label class="rx-row"><input type="checkbox" id="rxOpt"> 🩺 أريد تحويلها إلى نظارة طبية</label>
-    <div class="rx-note">علّم هذا الخيار وسنتواصل معك بخصوص العدسات الطبية — إذا عندك فحص محفوظ بحسابك يُرفَق تلقائياً 📋</div>
-    <div class="field-group" style="margin-top:.8rem;">
-      <label>🏷️ كود الخصم (اختياري)</label>
-      <div class="promo-row">
-        <input id="promoInput" class="promo-input" type="text" placeholder="أدخل الكود هنا">
-        <button class="promo-btn" onclick="applyPromo()">تطبيق</button>
+<!-- ORDER FLOW (خطوات الطلب) -->
+<div class="flow" id="flow" aria-hidden="true">
+  <div class="fl-top">
+    <div class="fl-brand">
+      <div class="fl-logo">
+        <div class="fl-logo-ic">👓</div>
+        <div><b>Kepler · كيبلر</b><small>رؤية أوضح · ستايل أفخم</small></div>
       </div>
-      <div class="promo-msg" id="promoMsg"></div>
+      <button class="fl-x" onclick="closeFlow()" aria-label="إغلاق">✕</button>
     </div>
-    <div class="pay-title">طريقة الدفع</div>
-    <div class="pay-opts">
-      <div class="pay-opt sel" id="pay_cash" onclick="selPay('cash')">
-        <span class="pay-icon">💵</span>
-        <div class="pay-info">
-          <div class="pay-name">الدفع عند الاستلام</div>
-          <div class="pay-desc">المندوب يفحص المنتج معك قبل الدفع</div>
-        </div>
-        <div class="pay-check"></div>
-      </div>
-      <div class="pay-opt" id="pay_zain" onclick="selPay('zain')">
-        <span class="pay-icon">📱</span>
-        <div class="pay-info">
-          <div class="pay-name">ZainCash</div>
-          <div class="pay-desc">حوّل المبلغ مسبقاً عبر محفظة زين كاش</div>
-        </div>
-        <div class="pay-check"></div>
-      </div>
-      <div class="pay-opt disabled" id="pay_master" title="قريباً">
-        <span class="pay-icon">💳</span>
-        <div class="pay-info">
-          <div class="pay-name">Mastercard <span class="pay-badge">قريباً</span></div>
-          <div class="pay-desc">دفع ببطاقة ائتمانية مباشرة</div>
-        </div>
-        <div class="pay-check"></div>
-      </div>
+    <div class="fl-steps" id="flSteps"></div>
+  </div>
+  <div class="fl-body" id="flBody"></div>
+  <div class="fl-foot">
+    <div class="fl-foot-in">
+      <button class="fl-back" id="flBack" onclick="flowBack()" aria-label="رجوع">→</button>
+      <button class="fl-next" id="flNext" onclick="flowNext()"></button>
     </div>
-    <div id="zainInfo" style="display:none;margin-top:.6rem;padding:.8rem 1rem;border:1px solid rgba(201,162,39,.3);border-radius:12px;background:var(--z);font-size:.8rem;line-height:1.8;">
-      📱 ستظهر تفاصيل التحويل عبر <b>زين كاش</b> بعد تأكيد الطلب ✅
-    </div>
-    <div class="ord-notice">
-      📦 توصيل مجاني لجميع المحافظات · يتم التواصل معك لتأكيد الطلب خلال ساعات
-    </div>
-    <button class="confirm-btn" onclick="placeOrder()">
-      <span>تأكيد الطلب</span>
-      <span style="font-size:1.1rem">🚀</span>
-      <span>✓</span>
-    </button>
   </div>
 </div>
 
@@ -1247,6 +1426,13 @@ const PRODUCTS = [
     desc:"Maybach Gunmetal — إطار رصاصي داكن rimless فاخر بعدسات بنفسجية-زرقاء متدرجة وشعار Maybach الذهبي على الذراع" },
 ];
 
+/* ─── عرض عدسات HD: 55,000 بدل 90,000 لغاية 15 كانون الثاني 2027 ─── */
+const HD_OFFER={id:2,price:55000,end:Date.parse("2027-01-15T00:00:00+03:00")};
+(function(){
+  var p=PRODUCTS.find(function(x){return x.id===HD_OFFER.id;});
+  if(p&&Date.now()<HD_OFFER.end){ p.oldPrice=p.price; p.price=HD_OFFER.price; p.badge="عرض لفترة محدودة 🔥"; p.badgeType="sale"; p.offerEnd=HD_OFFER.end; }
+})();
+
 
 /* ─── CONFIG & STATE ─── */
 /* رابط الـ Worker الآمن — يخفي توكن تيليجرام وأكواد الخصم ويتحقق من الأسعار.
@@ -1355,8 +1541,12 @@ function buildCard(p){
     varHtml+="</div>";
   }
   var oldHtml=p.oldPrice?"<div class='p-old'>"+fmt(p.oldPrice,false)+"</div>":"";
+  var offerHtml="";
+  if(p.offerEnd){ var dl=Math.max(1,Math.ceil((p.offerEnd-Date.now())/86400000)); offerHtml="<div class='p-offer'>⏳ العرض ينتهي بعد "+dl+(dl===1?" يوم":(dl<=10?" أيام":" يوم"))+"</div>"; }
+  var inCart=cart.some(function(c){return c.id===p.id;});
   var stars="★".repeat(Math.floor(p.rating))+"☆".repeat(5-Math.floor(p.rating));
-  return "<div class='pcard' id='pcard-"+p.id+"'>"
+  return "<div class='pcard"+(inCart?" in-cart":"")+(p.offerEnd?" has-offer":"")+"' id='pcard-"+p.id+"'>"
+    +"<div class='pcheck'>✓</div>"
     +"<div class='gal' id='gal-"+p.id+"'>"
       +"<div class='gal-inner'>"+slides+"</div>"
       +expand+arrows+dots
@@ -1367,7 +1557,7 @@ function buildCard(p){
       +"<div class='pcat'>"+p.category+"</div>"
       +"<div class='pname'>"+p.name+(p.nameAr?"<div class='pname-sub'>"+p.nameAr+"</div>":"")+"</div>"
       +(p.size?"<div class='psize'>📏 عرض العدسة: "+p.size+"</div>":"")
-      +varHtml
+      +varHtml+offerHtml
       +"<div class='p-action'>"
         +"<div class='p-price'>"+oldHtml+"<div class='p-cur' id='pr-"+p.id+"'>"+fmt(price)+"</div></div>"
         +"<div style='display:flex;align-items:center;gap:5px'>"
@@ -1376,7 +1566,7 @@ function buildCard(p){
             +"<span class='qv' id='qv-"+p.id+"'>"+(qtyMap[p.id]||1)+"</span>"
             +"<button class='qb' onclick='chQ("+p.id+",1)'>+</button>"
           +"</div>"
-          +"<button class='addbtn' onclick='addCart("+p.id+",this)'>أضف 🛒</button>"
+          +"<button class='addbtn' onclick='addCart("+p.id+",this)'>اختيار ✓</button>"
         +"</div>"
       +"</div>"
     +"</div></div>";
@@ -1440,175 +1630,378 @@ function addCart(pid,btnEl){
   updateCartUI();
   var cn=document.getElementById("cn");
   if(cn){cn.classList.remove("bump");void cn.offsetWidth;cn.classList.add("bump");}
-  toast("✓ أُضيف إلى السلة");
+  toast("✓ انضاف لطلبك — اضغط التالي لما تخلص 👇");
 }
 function rmCart(key){
   cart=cart.filter(function(c){return c.key!==key;}); updateCartUI();
 }
+function cartSum(){ return cart.reduce(function(s,c){return s+c.price*c.qty;},0); }
+function cartCount(){ return cart.reduce(function(s,c){return s+c.qty;},0); }
+function prodOf(id){ return PRODUCTS.find(function(x){return x.id===id;}); }
+function cartHasSun(){ return cart.some(function(c){var p=prodOf(c.id);return p&&p.category==="نظارات شمسية";}); }
+function cartHasCL(){ return cart.some(function(c){return c.id===2||c.id===18;}); }
+function step2Needed(){ return cartHasSun()||cartHasCL(); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];}); }
+
 function updateCartUI(){
-  var total=cart.reduce(function(s,c){return s+c.price*c.qty;},0);
-  var count=cart.reduce(function(s,c){return s+c.qty;},0);
+  var count=cartCount(), total=cartSum();
   var cn=document.getElementById("cn");
   if(cn){cn.textContent=count||"";cn.classList.toggle("show",count>0);}
   var cnm=document.getElementById("cnm");
   if(cnm){cnm.textContent=count||"";cnm.classList.toggle("show",count>0);}
-  var ct=document.getElementById("cartTotal"); if(ct) ct.innerHTML=fmt(total);
-  var ci=document.getElementById("cartItems"); if(!ci) return;
-  if(!cart.length){ci.innerHTML="<div class='cart-empty'><div>🛒</div><div>السلة فارغة</div></div>";return;}
-  var html="";
-  cart.forEach(function(c){
-    html+="<div class='ci-row'><img class='ci-img' src='"+imgUrl(c.mainImg)+"' alt='"+c.name+"' loading='lazy' decoding='async'>"
-      +"<div class='ci-info'><div class='ci-name'>"+c.name+"</div>"
-      +(c.varLabel?"<div class='ci-var'>"+c.varLabel+"</div>":"")
-      +"<div class='ci-price'>"+c.qty+" × "+fmt(c.price)+"</div></div>"
-      +"<button class='ci-rm' onclick=\"rmCart('"+c.key+"')\">✕</button></div>";
+  var ids={}; cart.forEach(function(c){ids[c.id]=1;});
+  document.querySelectorAll(".pcard").forEach(function(el){
+    var id=parseInt(el.id.replace("pcard-",""),10);
+    el.classList.toggle("in-cart",!!ids[id]);
   });
-  ci.innerHTML=html;
+  var nb=document.getElementById("nextBar");
+  if(nb){
+    var show=count>0&&!flOpen;
+    nb.classList.toggle("on",show);
+    document.body.classList.toggle("has-next",show);
+    if(count>0){
+      var th=""; cart.slice(0,3).forEach(function(c){th+="<img src='"+imgUrl(c.mainImg)+"' alt='' loading='lazy' decoding='async'>";});
+      document.getElementById("nbThumbs").innerHTML=th;
+      document.getElementById("nbCount").textContent=count+(count===1?" منتج بطلبك":" منتجات بطلبك");
+      document.getElementById("nbTotal").innerHTML=fmt(total,false);
+      document.getElementById("nbBtn").textContent=step2Needed()?"التالي: اختار العدسات ←":"التالي: التوصيل ←";
+    }
+  }
+  if(flOpen&&flStep===1) renderFlow();
 }
-function openCart(){ document.getElementById("cartDrawer").classList.add("on"); document.getElementById("cartCov").classList.add("on"); document.body.style.overflow="hidden"; }
-function closeCart(){ document.getElementById("cartDrawer").classList.remove("on"); document.getElementById("cartCov").classList.remove("on"); document.body.style.overflow=""; }
+function openCart(){ openFlow(1); }
+function closeCart(){}
+function openCheckout(){ openFlow(3); }
+function closeCheckout(){ closeFlow(); }
 
-/* ─── CHECKOUT ─── */
-function openCheckout(){
-  if(!cart.length){toast("السلة فارغة","#e55");return;}
-  closeCart();
-  var total=cart.reduce(function(s,c){return s+c.price*c.qty;},0);
-  var rows="";
-  cart.forEach(function(c){
-    rows+="<div class='ord-row'><span>"+c.name+(c.varLabel?" ("+c.varLabel+")":"")+" ×"+c.qty+"</span><span>"+fmt(c.price*c.qty)+"</span></div>";
+/* ─── خطوات الطلب ─── */
+var flOpen=false, flStep=1, lensChoice="sun", flDone=null;
+var F={name:"",phone:"",gov:"",addr:"",notes:""};
+var RX={od:{sph:"",cyl:"",axis:""},os:{sph:"",cyl:"",axis:""}}, rxLoaded=false;
+const GOVS=["بغداد","البصرة","نينوى","أربيل","السليمانية","دهوك","كركوك","النجف","كربلاء","بابل","ذي قار","القادسية","ميسان","واسط","صلاح الدين","ديالى","الأنبار","المثنى","حلبجة"];
+const FL_LABELS=["المنتجات","العدسات","التوصيل"];
+
+function openFlow(step){
+  if(!cart.length){ toast("اختار نظارتك أولاً 👓","#8b5cf6"); scrollToShop(); return; }
+  if(user){ if(!F.name&&user.name) F.name=user.name; if(!F.phone&&user.phone) F.phone=user.phone; }
+  flDone=null;
+  var t=document.getElementById("toast"); if(t) t.classList.remove("on");
+  if(step===2&&!step2Needed()) step=3;
+  var el=document.getElementById("flow");
+  if(!flOpen){ try{history.pushState({kfl:1},"");}catch(e){} }
+  flOpen=true; el.classList.add("on"); el.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  updateCartUI();
+  goStep(step);
+}
+function closeFlow(fromPop){
+  if(!flOpen) return;
+  flOpen=false;
+  var el=document.getElementById("flow"); el.classList.remove("on"); el.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  if(!fromPop){ try{ if(history.state&&history.state.kfl) history.back(); }catch(e){} }
+  flDone=null;
+  updateCartUI();
+}
+window.addEventListener("popstate",function(){ if(flOpen) closeFlow(true); });
+
+function goStep(n,back){
+  flStep=n;
+  renderFlow(back);
+  var b=document.getElementById("flBody"); if(b) b.scrollTop=0;
+}
+function flowNext(){
+  if(flDone){ closeFlow(); return; }
+  if(flStep===1){ goStep(step2Needed()?2:3); return; }
+  if(flStep===2){ if(lensChoice==="rx") readRx(); goStep(3); return; }
+  placeOrder();
+}
+function flowBack(){
+  if(flDone){ closeFlow(); return; }
+  if(flStep===3){ goStep(step2Needed()?2:1,true); return; }
+  if(flStep===2){ if(lensChoice==="rx") readRx(); goStep(1,true); return; }
+  closeFlow();
+}
+function stepClick(n){
+  if(flDone||n>=flStep) return;
+  if(n===2&&!step2Needed()) n=1;
+  if(flStep===2&&lensChoice==="rx") readRx();
+  goStep(n,true);
+}
+
+function renderSteps(){
+  var html="";
+  FL_LABELS.forEach(function(lb,i){
+    var n=i+1, st=(flDone||n<flStep)?"done":(n===flStep?"act":"");
+    if(i>0) html+="<span class='fl-line"+((flDone||n<=flStep)?" done":"")+"'></span>";
+    html+="<button class='fl-st "+st+"' onclick='stepClick("+n+")'><i>"+(st==="done"?"✓":n)+"</i>"+lb+"</button>";
   });
-  var discountHtml="";
+  document.getElementById("flSteps").innerHTML=html;
+}
+function renderFlow(back){
+  renderSteps();
+  var body=document.getElementById("flBody");
+  var html;
+  if(flDone) html=viewDone();
+  else if(flStep===1) html=viewItems();
+  else if(flStep===2) html=viewLenses();
+  else html=viewDelivery();
+  body.innerHTML="<div class='fl-wrap"+(back?" back":"")+"'>"+html+"</div>";
+  var nx=document.getElementById("flNext"), bk=document.getElementById("flBack");
+  bk.style.display=flDone?"none":"";
+  nx.disabled=false;
+  if(flDone) nx.textContent="رجوع للمتجر ←";
+  else if(flStep===1) nx.textContent=step2Needed()?"التالي: اختار العدسات ←":"التالي: بيانات التوصيل ←";
+  else if(flStep===2) nx.textContent="التالي: بيانات التوصيل ←";
+  else nx.textContent="تأكيد الطلب ✓";
+  if(flStep===3&&!flDone) renderSummary();
+}
+
+/* الخطوة 1: المنتجات */
+function viewItems(){
+  var h="<div class='fl-h'><span class='dot'></span>المنتجات اللي اخترتها</div>";
+  cart.forEach(function(c){
+    var p=prodOf(c.id);
+    var old=(p&&p.oldPrice&&c.price===p.price)?"<s>"+fmt(p.oldPrice*c.qty,false)+"</s>":"";
+    h+="<div class='fl-item'><img src='"+imgUrl(c.mainImg)+"' alt='' loading='lazy' decoding='async'>"
+      +"<div class='fl-item-info'><b>"+esc(c.name)+"</b>"+(c.varLabel?"<small>"+esc(c.varLabel)+"</small>":"")
+      +"<div class='fl-item-row'><div class='fl-qty'><button onclick=\"flQty('"+c.key+"',1)\">+</button><span>"+c.qty+"</span>"
+      +"<button onclick=\"flQty('"+c.key+"',-1)\">−</button></div>"
+      +"<div style='text-align:left'><div class='fl-price'>"+old+fmt(c.price*c.qty,false)+"</div>"
+      +"<button class='fl-rm' onclick=\"flRm('"+c.key+"')\">حذف ✕</button></div></div></div></div>";
+  });
+  h+="<button class='fl-more' onclick='closeFlow();scrollToShop()'>＋ أضف منتج ثاني</button>";
+  return h;
+}
+function flQty(key,d){
+  var c=cart.find(function(x){return x.key===key;}); if(!c) return;
+  c.qty=Math.max(1,Math.min(20,c.qty+d)); updateCartUI();
+}
+function flRm(key){
+  rmCart(key);
+  if(!cart.length){ closeFlow(); toast("الطلب صار فارغ — اختار من جديد 👓","#8b5cf6"); }
+}
+
+/* الخطوة 2: العدسات */
+function viewLenses(){
+  var picked=cart.filter(function(c){var p=prodOf(c.id);return p&&p.category==="نظارات شمسية";});
+  if(!picked.length) picked=cart;
+  var imgs=""; picked.slice(0,3).forEach(function(c){imgs+="<img src='"+imgUrl(c.mainImg)+"' alt='' loading='lazy' decoding='async'>";});
+  var names=picked.map(function(c){return c.name;}).join(" · ");
+  var h="<div class='fl-picked'><div class='fl-picked-imgs'>"+imgs+"</div>"
+    +"<div class='fl-picked-txt'><small>"+(picked.length>1?"اللي اخترته ("+picked.length+")":"اللي اخترته")+"</small><b>"+esc(names)+"</b></div>"
+    +"<button class='fl-chg' onclick='stepClick(1)'>تغيير</button></div>";
+  if(cartHasSun()){
+    h+="<div class='fl-h'><span class='dot'></span>اختار العدسات</div>"
+      +"<div class='fl-sub'>النظارة تجيك بعدساتها الشمسية الأصلية، أو نحوّلها لنظارة طبية على مقاس عيونك.</div>";
+    h+=optCard("sun","شمسية كما هي","<span class='fl-bdg g'>الأكثر طلباً 🔥</span>",
+      "عدسات شمسية أصلية مثل الصور بالضبط، حماية كاملة من أشعة الشمس وتقليل الوهج.",
+      ["UV400","بدون تكلفة إضافية","تجهيز فوري"],"<span class='fl-opt-p free'>مشمولة بالسعر</span>");
+    h+=optCard("rx","تحويلها إلى نظارة طبية","<span class='fl-bdg v'>حسب فحصك 🩺</span>",
+      "نركّب عدسات طبية على نفس الإطار حسب فحص عيونك. نتواصل وياك قبل التجهيز ونأكد نوع العدسة والسعر.",
+      ["على مقاس عيونك","تأكيد السعر قبل التجهيز"],"<span class='fl-opt-p'>السعر حسب الفحص</span>");
+    if(lensChoice==="rx") h+=rxBlock();
+  }
+  if(cartHasCL()){
+    var sol=prodOf(3);
+    h+="<div class='fl-h' style='margin-top:1.1rem'><span class='dot'></span>مستلزمات العدسات اللاصقة</div>"
+      +"<div class='fl-sub'>المحلول ضروري لتنظيف العدسات وتعقيمها يومياً.</div>";
+    if(sol&&sol.variants){
+      sol.variants.forEach(function(v,i){
+        var inCart=cart.some(function(c){return c.id===3&&c.varLabel===v.name;});
+        h+="<button class='fl-opt"+(inCart?" sel":"")+"' onclick='flToggleSol("+i+")'><span class='fl-ck'>✓</span>"
+          +"<div class='fl-opt-t'>محلول NEO PLUS · "+v.name+(i===0?" <span class='fl-bdg a'>ينصح به</span>":"")+"</div>"
+          +"<div class='fl-opt-d'>تنظيف وتعقيم وترطيب العدسات بفعالية.</div>"
+          +"<span class='fl-opt-p'>+ "+fmt(v.price,false)+"</span></button>";
+      });
+    }
+  }
+  return h;
+}
+function optCard(val,title,badge,desc,feats,price){
+  var f=""; feats.forEach(function(x){f+="<span>"+x+"</span>";});
+  return "<button class='fl-opt"+(lensChoice===val?" sel":"")+"' onclick=\"pickLens('"+val+"')\"><span class='fl-ck'>✓</span>"
+    +"<div class='fl-opt-t'>"+title+" "+badge+"</div><div class='fl-opt-d'>"+desc+"</div>"
+    +"<div class='fl-opt-feat'>"+f+"</div>"+price+"</button>";
+}
+function pickLens(v){
+  if(lensChoice==="rx") readRx();
+  lensChoice=v;
+  if(v==="rx"&&!rxLoaded){
+    rxLoaded=true;
+    var s=getRx();
+    if(s){ ["od","os"].forEach(function(e){["sph","cyl","axis"].forEach(function(k){ if(s[e]&&s[e][k]!=null) RX[e][k]=String(s[e][k]); });}); }
+  }
+  var b=document.getElementById("flBody"), y=b?b.scrollTop:0;
+  renderFlow(); if(b) b.scrollTop=y;
+}
+function rxBlock(){
+  var row=function(e,lbl){
+    return "<span class='e'>"+lbl+"</span>"
+      +["sph","cyl","axis"].map(function(k){
+        return "<input id='flrx_"+e+"_"+k+"' inputmode='decimal' maxlength='7' placeholder='—' value='"+esc(RX[e][k])+"'>";
+      }).join("");
+  };
+  return "<div class='fl-rx'><div class='fl-rx-t'>📋 قياسات الفحص (اختياري)</div>"
+    +"<div class='fl-rx-n'>إذا عندك فحص اكتبه هنا"+(getRx()?" — عبّيناه من فحصك المحفوظ":"")+". ما عندك فحص؟ عادي، نتواصل وياك ونرتّبها.</div>"
+    +"<div class='fl-rx-g'><span></span><span class='h'>SPH</span><span class='h'>CYL</span><span class='h'>AXIS</span>"
+    +row("od","اليمنى")+row("os","اليسرى")+"</div></div>";
+}
+function readRx(){
+  ["od","os"].forEach(function(e){["sph","cyl","axis"].forEach(function(k){
+    var el=document.getElementById("flrx_"+e+"_"+k); if(el) RX[e][k]=el.value.trim().slice(0,7);
+  });});
+}
+function rxHasData(){ return ["od","os"].some(function(e){return ["sph","cyl","axis"].some(function(k){return RX[e][k]!=="";});}); }
+function flToggleSol(i){
+  var sol=prodOf(3); if(!sol) return;
+  var v=sol.variants[i], key="3-"+i;
+  var ex=cart.find(function(c){return c.key===key;});
+  if(ex) cart=cart.filter(function(c){return c.key!==key;});
+  else { cart.push({id:3,name:sol.name,key:key,qty:1,price:v.price,varLabel:v.name,mainImg:sol.imgs[0]||""}); toast("✓ أُضيف "+v.name+" محلول"); }
+  if(lensChoice==="rx") readRx();
+  var b=document.getElementById("flBody"), y=b?b.scrollTop:0;
+  updateCartUI(); renderFlow(); if(b) b.scrollTop=y;
+}
+
+/* الخطوة 3: التوصيل */
+function viewDelivery(){
+  var gov="<option value=''>اختار المحافظة...</option>";
+  GOVS.forEach(function(g){gov+="<option"+(F.gov===g?" selected":"")+">"+g+"</option>";});
+  var h="<div class='fl-h'><span class='dot'></span>بيانات التوصيل 🚚</div>"
+    +"<div class='fl-card'>"
+    +"<div class='fl-f'><label>الاسم الكامل <em>*</em></label><input class='fl-in' id='flName' placeholder='اسمك الثنائي أو الثلاثي' value='"+esc(F.name)+"' oninput='F.name=this.value;this.classList.remove(\"bad\")'></div>"
+    +"<div class='fl-f'><label>رقم الهاتف <em>*</em></label><input class='fl-in' id='flPhone' type='tel' inputmode='numeric' maxlength='11' dir='ltr' style='text-align:right' placeholder='07XXXXXXXXX' value='"+esc(F.phone)+"' oninput='digitsOnly11(this);F.phone=this.value;this.classList.remove(\"bad\")'></div>"
+    +"<div class='fl-f'><label>المحافظة <em>*</em></label><select class='fl-in' id='flGov' onchange='F.gov=this.value;this.classList.remove(\"bad\")'>"+gov+"</select></div>"
+    +"<div class='fl-f'><label>العنوان التفصيلي</label><input class='fl-in' id='flAddr' placeholder='المنطقة، الشارع، أقرب نقطة دالة...' value='"+esc(F.addr)+"' oninput='F.addr=this.value'></div>"
+    +"<div class='fl-f'><label>ملاحظات للمندوب <small>(اختياري)</small></label><input class='fl-in' id='flNotes' placeholder='مثال: اتصل قبل الوصول، التوصيل عصراً...' value='"+esc(F.notes)+"' oninput='F.notes=this.value'></div>"
+    +"</div>";
+  h+="<div class='fl-card'><div class='fl-sum-h'>💳 طريقة الدفع</div><div class='fl-pays'>"
+    +"<button class='fl-pay"+(payMethod==="cash"?" sel":"")+"' onclick=\"flPay('cash')\"><span class='fl-ck'>✓</span><b>💵 عند الاستلام</b><small>تفحص طلبك قبل ما تدفع</small></button>"
+    +"<button class='fl-pay"+(payMethod==="zain"?" sel":"")+"' onclick=\"flPay('zain')\"><span class='fl-ck'>✓</span><b>📱 زين كاش</b><small>تحويل مسبق للمحفظة</small></button>"
+    +"</div></div>";
+  h+="<div class='fl-card'><div class='fl-sum-h'>🏷️ كود الخصم <small style='font-weight:600;color:var(--muted);font-size:.7rem'>(اختياري)</small></div>"
+    +"<div class='fl-promo'><input class='fl-in' id='promoInput' placeholder='أدخل الكود هنا' value='"+(appliedPromo?esc(appliedPromo.code):"")+"'>"
+    +"<button class='promo-btn' onclick='applyPromo()'>تطبيق</button></div>"
+    +"<div class='fl-promo-msg"+(appliedPromo?" ok":"")+"' id='promoMsg'>"+(appliedPromo?"✅ خصم "+appliedPromo.discount+"% مفعّل":"")+"</div></div>";
+  h+="<div class='fl-card' id='flSum'></div>"
+    +"<div class='fl-note'>🛡️ نتصل بيك لتأكيد الطلب قبل الشحن · توصيل مجاني لكل المحافظات</div>";
+  return h;
+}
+function flPay(m){
+  payMethod=m;
+  document.querySelectorAll(".fl-pay").forEach(function(b){b.classList.remove("sel");});
+  var all=document.querySelectorAll(".fl-pay"); if(all.length===2) all[m==="cash"?0:1].classList.add("sel");
+  renderSummary();
+}
+function renderSummary(){
+  var el=document.getElementById("flSum"); if(!el) return;
+  var total=cartSum();
+  var h="<div class='fl-sum-h'>🧾 ملخص الطلب</div>";
+  cart.forEach(function(c){
+    h+="<div class='fl-row'><span>"+esc(c.name)+(c.varLabel?" ("+esc(c.varLabel)+")":"")+(c.qty>1?" ×"+c.qty:"")+"</span><span>"+fmt(c.price*c.qty,false)+"</span></div>";
+  });
+  if(cartHasSun()){
+    h+=lensChoice==="rx"
+      ?"<div class='fl-row'><span>العدسات (تحويل لطبية)</span><span>حسب الفحص</span></div>"
+      :"<div class='fl-row'><span>العدسات (شمسية أصلية)</span><span class='free'>مشمولة</span></div>";
+  }
+  h+="<div class='fl-row'><span>التوصيل</span><span class='free'>مجاني</span></div>";
   if(appliedPromo){
     var disc=Math.round(total*appliedPromo.discount/100);
-    var afterDisc=total-disc;
-    discountHtml="<div class='promo-discount-row'><span>🏷️ خصم "+appliedPromo.discount+"%</span><span>- "+fmt(disc,false)+" د.ع</span></div>";
-    discountHtml+="<div class='ord-total'><span>الإجمالي بعد الخصم</span><span>"+fmt(afterDisc)+"</span></div>";
-  } else {
-    discountHtml="<div class='ord-total'><span>المجموع الكلي</span><span>"+fmt(total)+"</span></div>";
+    h+="<div class='fl-row'><span>خصم الكود ("+appliedPromo.discount+"%)</span><span class='disc'>- "+fmt(disc,false)+"</span></div>";
+    total-=disc;
   }
-  document.getElementById("ordSummary").innerHTML="<div class='ord-items'>"+rows+discountHtml+"</div>";
-  appliedPromo=null;
-  var pm=document.getElementById("promoMsg"); if(pm){pm.className="promo-msg";pm.textContent="";}
-  var pi=document.getElementById("promoInput"); if(pi) pi.value="";
-  if(user&&user.name){ var f=document.getElementById("custName"); if(f&&!f.value) f.value=user.name; }
-  document.getElementById("checkoutModal").classList.add("on");
-  document.body.style.overflow="hidden";
+  h+="<div class='fl-tot'><span>الإجمالي "+(payMethod==="zain"?"(زين كاش)":"(الدفع عند الاستلام)")+"</span><span>"+fmt(total,false)+"</span></div>";
+  if(cartHasSun()&&lensChoice==="rx") h+="<div class='fl-note' style='margin-top:.6rem'>* سعر العدسات الطبية يُضاف بعد ما نأكده وياك</div>";
+  el.innerHTML=h;
 }
-function closeCheckout(){
-  document.getElementById("checkoutModal").classList.remove("on");
-  document.body.style.overflow="";
-  var btn=document.querySelector(".confirm-btn");
-  if(btn){btn.disabled=false;btn.innerHTML='<span>تأكيد الطلب</span><span style="font-size:1.1rem">🚀</span><span>✓</span>';}
-  var pm=document.getElementById("promoMsg"); if(pm){pm.className="promo-msg";pm.textContent="";}
-  var pi=document.getElementById("promoInput"); if(pi) pi.value="";
-  appliedPromo=null;
-}
-function selPay(m){
-  if(m!=="cash"&&m!=="zain") return;
-  payMethod=m;
-  ["cash","zain","master"].forEach(function(id){ var el=document.getElementById("pay_"+id); if(el) el.classList.remove("sel"); });
-  var el=document.getElementById("pay_"+m); if(el) el.classList.add("sel");
-  var zi=document.getElementById("zainInfo"); if(zi) zi.style.display=(m==="zain")?"block":"none";
-}
+function selPay(m){ if(m==="cash"||m==="zain") flPay(m); }
+
 function applyPromo(){
-  var code=(document.getElementById("promoInput").value||"").trim().toLowerCase();
-  var msg=document.getElementById("promoMsg");
-  if(!code){msg.className="promo-msg err";msg.textContent="أدخل الكود أولاً";return;}
-  if(!user||!user.token){msg.className="promo-msg err";msg.textContent="🔒 سجّل الدخول لاستخدام كود الخصم";try{openAuth();}catch(e){}return;}
-  msg.className="promo-msg";msg.textContent="";
-  var btn=document.querySelector(".promo-btn"); if(btn){btn.disabled=true;}
+  var inp=document.getElementById("promoInput"), msg=document.getElementById("promoMsg");
+  var code=((inp&&inp.value)||"").trim().toLowerCase();
+  if(!msg) return;
+  if(!code){msg.className="fl-promo-msg err";msg.textContent="أدخل الكود أولاً";return;}
+  if(!user||!user.token){msg.className="fl-promo-msg err";msg.textContent="🔒 سجّل الدخول بحساب Google لاستخدام كود الخصم";try{openAuth();}catch(e){}return;}
+  msg.className="fl-promo-msg";msg.textContent="⏳ جاري التحقق...";
+  var btn=document.querySelector(".fl-promo button"); if(btn) btn.disabled=true;
   fetch(ORDER_API+"/promo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code,token:user.token})})
   .then(function(r){return r.json();})
   .then(function(d){
-    if(btn){btn.disabled=false;}
+    if(btn) btn.disabled=false;
     if(!d||!d.ok){
-      appliedPromo=null;
-      msg.className="promo-msg err";
+      appliedPromo=null; msg.className="fl-promo-msg err";
       if(d&&d.error==="login"){ msg.textContent="🔒 انتهت جلسة الدخول، سجّل الدخول من جديد"; try{openAuth();}catch(e){} }
-      else if(d&&d.error==="used"){ msg.textContent="⚠️ هذا الكود مستخدم مسبقاً بحسابك"; }
-      else { msg.textContent="❌ الكود غير صحيح أو منتهي الصلاحية"; }
-      return;
+      else if(d&&d.error==="used") msg.textContent="⚠️ هذا الكود مستخدم مسبقاً بحسابك";
+      else msg.textContent="❌ الكود غير صحيح أو منتهي الصلاحية";
+      renderSummary(); return;
     }
     appliedPromo={code:code,discount:d.discount};
-    msg.className="promo-msg ok";
-    msg.textContent="✅ تم تطبيق خصم "+d.discount+"% بنجاح!";
-    // Update summary display
-    var total=cart.reduce(function(s,c){return s+c.price*c.qty;},0);
-    var disc=Math.round(total*d.discount/100);
-    var afterDisc=total-disc;
-    var rows="";
-    cart.forEach(function(c){
-      rows+="<div class='ord-row'><span>"+c.name+(c.varLabel?" ("+c.varLabel+")":"")+" ×"+c.qty+"</span><span>"+fmt(c.price*c.qty)+"</span></div>";
-    });
-    var discHtml="<div class='promo-discount-row'><span>🏷️ خصم "+d.discount+"%</span><span>- "+fmt(disc,false)+" د.ع</span></div>";
-    discHtml+="<div class='ord-total'><span>الإجمالي بعد الخصم</span><span>"+fmt(afterDisc)+"</span></div>";
-    document.getElementById("ordSummary").innerHTML="<div class='ord-items'>"+rows+discHtml+"</div>";
+    msg.className="fl-promo-msg ok"; msg.textContent="✅ تم تطبيق خصم "+d.discount+"% بنجاح!";
+    renderSummary();
   })
-  .catch(function(){
-    if(btn){btn.disabled=false;}
-    msg.className="promo-msg err";
-    msg.textContent="تعذّر التحقق، تحقق من الاتصال";
-  });
+  .catch(function(){ if(btn) btn.disabled=false; msg.className="fl-promo-msg err"; msg.textContent="تعذّر التحقق، تحقق من الاتصال"; });
+}
+
+function flBad(id,msg){
+  var el=document.getElementById(id);
+  if(el){ el.classList.add("bad"); el.focus(); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+  toast(msg,"#e55");
 }
 function placeOrder(){
-  var name=document.getElementById("custName").value.trim();
-  var phone=document.getElementById("custPhone").value.trim();
-  var addr=document.getElementById("custAddr").value.trim();
-  if(!name){toast("أدخل اسمك الكريم ✍️","#e55");document.getElementById("custName").focus();return;}
-  if(!phone){toast("أدخل رقم هاتفك 📞","#e55");document.getElementById("custPhone").focus();return;}
-  if(!isIraqiPhone(phone)){toast("رقم الهاتف لازم 11 رقم ويبدأ بـ 07 📞","#e55");document.getElementById("custPhone").focus();return;}
-  // نرسل أرقام المنتجات فقط — الـ Worker يحسب الأسعار والخصم من المصدر الموثوق
+  var name=(F.name||"").trim(), phone=(F.phone||"").trim();
+  if(!name) return flBad("flName","اكتب اسمك الكامل ✍️");
+  if(!isIraqiPhone(phone)) return flBad("flPhone","رقم الهاتف لازم 11 رقم ويبدأ بـ 07 📞");
+  if(!F.gov) return flBad("flGov","اختار محافظتك 📍");
   var items=cart.map(function(c){return {id:c.id,qty:c.qty,variant:c.varLabel||"",name:c.name,price:c.price};});
-  var rxEl=document.getElementById("rxOpt");
-  var payload={items:items,promo:appliedPromo?appliedPromo.code:"",token:(user&&user.token)?user.token:"",name:name,phone:phone,addr:addr,payMethod:payMethod,rx:!!(rxEl&&rxEl.checked)};
-  if(payload.rx){
-    var rxSaved=getRx();
-    if(rxSaved) payload.rxData={od:rxSaved.od||{},os:rxSaved.os||{},date:rxSaved.date||""};
+  var rx=cartHasSun()&&lensChoice==="rx";
+  var addr=F.gov+((F.addr||"").trim()?" — "+F.addr.trim():"");
+  var payload={items:items,promo:appliedPromo?appliedPromo.code:"",token:(user&&user.token)?user.token:"",
+    name:name,phone:phone,addr:addr,notes:(F.notes||"").trim().slice(0,200),payMethod:payMethod,rx:rx};
+  if(rx&&rxHasData()){
+    payload.rxData={od:RX.od,os:RX.os,date:new Date().toISOString().slice(0,10)};
+    try{ localStorage.setItem("keplRx:"+acctKey(),JSON.stringify(payload.rxData)); }catch(e){}
   }
-  var btn=document.querySelector(".confirm-btn");
-  if(btn){btn.disabled=true;btn.textContent="⏳ جاري الإرسال...";}
+  var btn=document.getElementById("flNext");
+  btn.disabled=true; btn.textContent="⏳ جاري إرسال طلبك...";
   fetch(ORDER_API+"/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
   .then(function(r){return r.json();})
   .then(function(d){
-    if(d.ok){
-      if(btn){btn.disabled=false;btn.innerHTML='<span>تأكيد الطلب</span><span style="font-size:1.1rem">🚀</span><span>✓</span>';}
-      // حفظ الطلب بسجل "طلباتي السابقة" على هذا الجهاز
+    if(d&&d.ok){
       try{
         var recItems=items.map(function(it){return {n:it.name,q:it.qty,v:it.variant};});
         var hist=JSON.parse(localStorage.getItem("keplOrders")||"[]");
         hist.unshift({acct:acctKey(),num:d.orderNum,ts:Date.now(),items:recItems,total:d.total,pay:payMethod});
         localStorage.setItem("keplOrders",JSON.stringify(hist.slice(0,60)));
       }catch(e){}
-      cart=[];
-      updateCartUI();
-      if(d.zain){
-        // دفع زين كاش: نُظهر الرقم للزبون ونُبقي النافذة مفتوحة ليصوّره
-        var zi=document.getElementById("zainInfo");
-        if(zi){
-          zi.style.display="block";
-          zi.innerHTML="✅ تم استلام طلبك!<br>حوّل المبلغ إلى محفظة <b>زين كاش</b>:<br>"
-            +"<span style='font-size:1.25rem;font-weight:800;color:var(--gold2);letter-spacing:1px;'>"+d.zain+"</span><br>"
-            +"ثم أرسل صورة الإيصال على نفس الرقم لتأكيد طلبك 📤";
-        }
-        toast("✅ تم الطلب! تفاصيل التحويل ظهرت بالأسفل 👇","#25d366");
-      } else {
-        closeCheckout();
-        setTimeout(function(){
-          toast("✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً 🎉","#25d366");
-        },300);
-      }
-    } else {
-      if(btn){btn.disabled=false;btn.textContent="تأكيد الطلب ✓";}
-      if(d&&d.error==="login"){ toast("🔒 سجّل الدخول لاستخدام كود الخصم","#e55"); try{openAuth();}catch(e){} return; }
-      if(d&&d.error==="used"){ toast("⚠️ كود الخصم مستخدم مسبقاً بحسابك","#e55"); return; }
-      var why=(d&&d.detail)?d.detail:((d&&d.error)?d.error:"غير معروف");
-      toast("حدث خطأ: "+why,"#e55");
+      cart=[]; appliedPromo=null; lensChoice="sun";
+      flDone={num:d.orderNum,total:d.total,zain:d.zain||"",pay:payMethod};
+      updateCartUI(); renderFlow();
+      var b=document.getElementById("flBody"); if(b) b.scrollTop=0;
+      return;
     }
+    btn.disabled=false; btn.textContent="تأكيد الطلب ✓";
+    if(d&&d.error==="login"){ toast("🔒 سجّل الدخول لاستخدام كود الخصم","#e55"); try{openAuth();}catch(e){} return; }
+    if(d&&d.error==="used"){ toast("⚠️ كود الخصم مستخدم مسبقاً بحسابك","#e55"); return; }
+    if(d&&d.error==="rate"){ toast("⏳ محاولات كثيرة، جرّب بعد دقيقة","#e55"); return; }
+    toast("حدث خطأ: "+((d&&(d.detail||d.error))||"غير معروف"),"#e55");
   })
   .catch(function(e){
+    btn.disabled=false; btn.textContent="تأكيد الطلب ✓";
     toast("تعذّر الاتصال: "+(e&&e.message?e.message:"تحقق من الإنترنت"),"#e55");
-    if(btn){btn.disabled=false;btn.textContent="تأكيد الطلب ✓";}
   });
+}
+function viewDone(){
+  var d=flDone;
+  var h="<div class='fl-done'><div class='fl-done-ic'>✓</div><h2>تم استلام طلبك 🎉</h2>"
+    +"<div class='num'>رقم الطلب #"+esc(d.num)+"</div>"
+    +"<p>شكراً لثقتك بكيبلر! راح نتصل بيك خلال ساعات لتأكيد الطلب، وبعدها نشحنه لباب بيتك.</p>";
+  if(d.pay==="zain"&&d.zain){
+    h+="<div class='fl-zain'>حوّل المبلغ "+(d.total?"("+fmt(d.total,false)+") ":"")+"إلى محفظة <b>"+esc(d.zain)+"</b>"
+      +"ثم أرسل صورة الإيصال على نفس الرقم لتأكيد طلبك 📤</div>";
+  }
+  return h+"</div>";
 }
 
 /* ─── الحسابات ─── */
@@ -1837,7 +2230,7 @@ function confirmSLV(){
   else cart.push({id:p.id,name:p.name,key:key,qty:qty,price:p.price,varLabel:col.ar,mainImg:p.imgs[0]||""});
   closeSLV(); updateCartUI();
   var cn=document.getElementById("cn"); if(cn){cn.classList.remove("bump");void cn.offsetWidth;cn.classList.add("bump");}
-  toast("✓ أُضيفت عدسات "+col.ar+" للسلة"); openCart();
+  toast("✓ انضافت عدسات "+col.ar+" لطلبك");
 }
 
 /* ─── HD COLOR CATALOG ─── */
@@ -1889,18 +2282,22 @@ function confirmHDC(){
   else cart.push({id:p.id,name:p.name,key:key,qty:qty,price:p.price,varLabel:col.ar,mainImg:p.imgs[0]||""});
   closeHDC(); updateCartUI();
   var cn=document.getElementById("cn"); if(cn){cn.classList.remove("bump");void cn.offsetWidth;cn.classList.add("bump");}
-  toast("✓ أُضيفت عدسات "+col.ar+" للسلة"); openCart();
+  toast("✓ انضافت عدسات "+col.ar+" لطلبك");
 }
 
 /* ─── LIGHTBOX ─── */
-var _lbImgs=[], _lbIdx=0;
+var _lbImgs=[], _lbIdx=0, _lbPid=null;
 function openLB(e,pid){
   e.stopPropagation();
   var p=PRODUCTS.find(function(x){return x.id===pid;}); if(!p) return;
+  _lbPid=pid;
+  var pk=document.getElementById("lbPick");
+  if(pk) pk.textContent=(p.category==="نظارات شمسية"?"اختيار هذه النظارة ✓":"اختيار هذا المنتج ✓");
   _lbImgs=p.imgs.map(function(k){return imgUrl(k);});
   _lbIdx=galIdx[pid]||0; _renderLB();
   document.getElementById("lbOv").classList.add("on"); document.body.style.overflow="hidden";
 }
+function lbChoose(){ var pid=_lbPid; closeLB(); if(pid!=null) addCart(pid); }
 function closeLB(){ document.getElementById("lbOv").classList.remove("on"); document.body.style.overflow=""; }
 function _renderLB(){
   var img=document.getElementById("lbImg"),dots=document.getElementById("lbDots"),counter=document.getElementById("lbCounter");
@@ -1993,11 +2390,10 @@ try{buildHero();}catch(e){console.error("hero:",e);}
   <button class="lb-arr lb-next" id="lbNext" onclick="lbSlide(1)">›</button>
   <div class="lb-dots" id="lbDots"></div>
   <div class="lb-counter" id="lbCounter"></div>
-</div>
-
-
-<!-- LIGHTBOX -->
-  <div class="lb-counter" id="lbCounter"></div>
+  <div class="lb-actions">
+    <button class="lb-other" onclick="closeLB()">نظارة أخرى</button>
+    <button class="lb-pick" id="lbPick" onclick="lbChoose()">اختيار هذه النظارة ✓</button>
+  </div>
 </div>
 </body>
 </html>

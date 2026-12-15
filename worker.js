@@ -22,6 +22,12 @@ const ALLOWED_ORIGINS = [
 const G_CLIENT_ID = "998769763298-s0f5ef138c9jora947qsn2tkrq671iud.apps.googleusercontent.com";
 
 const PRICES = { 1:15000, 2:90000, 3:6000, 4:15000, 5:15000, 6:15000, 7:15000, 8:15000, 10:15000, 11:15000, 12:15000, 13:15000, 14:15000, 15:15000, 16:15000, 17:15000, 18:48000, 19:15000, 20:15000, 21:15000, 22:15000, 23:15000, 24:15000, 25:15000, 26:15000, 27:15000, 28:15000, 29:15000, 30:15000 };
+// عرض عدسات HD: 55,000 لغاية 15 كانون الثاني 2027 (بتوقيت بغداد)، بعدها يرجع 90,000 تلقائياً
+const HD_OFFER = { id: 2, price: 55000, end: Date.parse("2027-01-15T00:00:00+03:00") };
+function unitPrice(id) {
+  if (id === HD_OFFER.id && Date.now() < HD_OFFER.end) return HD_OFFER.price;
+  return PRICES[id];
+}
 const VARIANTS = { 3: { "60 ml": 6000, "130 ml": 10500 }, 24: { "ذهبي / عدسة وردية": 15000, "أسود / عدسة داكنة": 15000 } };
 
 function getPromos(env) { try { return JSON.parse(env.PROMO_CODES || "{}"); } catch { return {}; } }
@@ -131,7 +137,7 @@ export default {
         const variant = it.variant ? String(it.variant).slice(0, 60) : "";
         let unit;
         if (VARIANTS[id] && variant && VARIANTS[id][variant] != null) unit = VARIANTS[id][variant];
-        else if (PRICES[id] != null) unit = PRICES[id];
+        else if (PRICES[id] != null) unit = unitPrice(id);
         else { unit = parseInt(it.price,10) || 0; anyUnverified = true; }
         const sum = unit * qty; total += sum;
         const nm = String(it.name || ("#"+id)).slice(0,60);
@@ -158,6 +164,7 @@ export default {
         + "━━━━━━━━━━━━━━━\n"
         + "👤 الاسم: "+name+"\n📞 الهاتف: "+phone
         + (addr ? "\n📍 العنوان: "+addr : "")
+        + (body.notes ? "\n📝 ملاحظات: "+String(body.notes).slice(0,200) : "")
         + "\n━━━━━━━━━━━━━━━\n⏰ "+new Date().toLocaleString("ar-IQ");
       if (anyUnverified) msg += "\n⚠️ يحتوي منتجاً غير مُتحقَّق من سعره (حدّث PRICES في الـ Worker).";
 
