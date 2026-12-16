@@ -33,11 +33,11 @@ body{font-family:'Cairo',sans-serif;color:var(--txt);min-height:100vh;overflow-x
   background:var(--bg);}
 /* توهّجات ملونة عائمة — الطابع المودرن */
 body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;
-  width:52vmax;height:52vmax;border-radius:50%;filter:blur(90px);opacity:.16;}
+  width:52vmax;height:52vmax;border-radius:50%;opacity:.16;}
 body::before{background:radial-gradient(circle,#8b5cf6,transparent 65%);
-  top:-18vmax;right:-14vmax;animation:blobA 26s ease-in-out infinite alternate;}
+  top:-18vmax;right:-14vmax;}
 body::after{background:radial-gradient(circle,#06b6d4,transparent 65%);
-  bottom:-20vmax;left:-16vmax;animation:blobB 32s ease-in-out infinite alternate;}
+  bottom:-20vmax;left:-16vmax;}
 @keyframes blobA{to{transform:translate(-9vmax,7vmax) scale(1.15);}}
 @keyframes blobB{to{transform:translate(10vmax,-8vmax) scale(1.1);}}
 ::selection{background:rgba(139,92,246,.45);color:#fff;}
@@ -60,7 +60,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .nav-brand{font-size:1.26rem;font-weight:900;letter-spacing:.05em;white-space:nowrap;
   background:linear-gradient(110deg,#c4b5fd 10%,#67e8f9 50%,#c4b5fd 90%);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:brandShine 7s linear infinite;}
+  background-position:60% 0;}
 @keyframes brandShine{0%{background-position:200% 0}100%{background-position:-20% 0}}
 .nav-right{display:flex;align-items:center;gap:.6rem;}
 .nav-icon{background:rgba(255,255,255,.05);border:1px solid transparent;color:var(--txt);cursor:pointer;
@@ -95,7 +95,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .hero-slide.on{opacity:1;}
 .hero-slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.15);
   transform:scale(1.04);}
-.hero-slide.on img{animation:heroZoom 7s ease forwards;}
+.hero-slide.on img{animation:heroZoom 7s ease forwards;will-change:transform;}
 @keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1.0)}}
 .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:1.5rem;
@@ -142,17 +142,16 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 /* ─── شريط الماركات ─── */
 .brand-strip{overflow:hidden;background:rgba(16,19,27,.9);
   border-block:1px solid rgba(139,92,246,.28);
-  padding:.6rem 0;position:relative;z-index:2;backdrop-filter:blur(8px);}
+  padding:.6rem 0;position:relative;z-index:2;}
 .brand-track{display:inline-block;white-space:nowrap;
   font-size:.72rem;font-weight:700;letter-spacing:.3em;color:#aab4c8;
-  animation:marquee 38s linear infinite;}
+  animation:marquee 38s linear infinite;will-change:transform;}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(50%)}}
 
 /* ─── شريط التصنيفات ─── */
 .cats{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 1rem .65rem;scrollbar-width:none;
   position:sticky;top:60px;z-index:90;
-  background:linear-gradient(180deg,rgba(10,12,18,.96),rgba(10,12,18,.8) 80%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  background:linear-gradient(180deg,#0a0c12 0%,#0a0c12 80%,rgba(10,12,18,0));}
 .cats::-webkit-scrollbar{display:none;}
 .cat-btn{white-space:nowrap;padding:.46rem 1.2rem;border-radius:22px;
   border:1px solid var(--border);background:rgba(255,255,255,.045);color:var(--muted);
@@ -205,7 +204,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .pcard:hover .gal-slide.on img{transform:scale(1.06);}
 .gal-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
   width:30px;height:30px;border-radius:50%;
-  background:rgba(10,12,18,.65);backdrop-filter:blur(6px);
+  background:rgba(10,12,18,.78);
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;color:#fff;font-size:.85rem;
   opacity:0;transition:all .25s;border:1px solid rgba(255,255,255,.16);}
@@ -218,14 +217,14 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .gal-expand{position:absolute;top:9px;left:9px;z-index:4;
   background:rgba(10,12,18,.6);border:1px solid rgba(255,255,255,.18);
   border-radius:9px;padding:4px 8px;font-size:.75rem;color:#fff;
-  cursor:pointer;opacity:0;transition:all .25s;backdrop-filter:blur(6px);}
+  cursor:pointer;opacity:0;transition:all .25s;}
 .gal-expand:hover{border-color:var(--cyn);color:var(--cyn);}
 .gal:hover .gal-expand,.pcard:hover .gal-expand{opacity:1;}
 
 /* الشارات */
 .pbadge{position:absolute;top:9px;right:9px;z-index:4;padding:3px 11px;
   border-radius:12px;font-size:.63rem;font-weight:800;letter-spacing:.03em;
-  backdrop-filter:blur(6px);box-shadow:0 3px 12px rgba(0,0,0,.4);}
+  box-shadow:0 3px 12px rgba(0,0,0,.4);}
 .bnew{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(110,231,183,.45);}
 .bhot{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(253,164,175,.45);}
 .bsale{background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(253,230,138,.45);}
@@ -652,7 +651,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 
 
 /* ── سرعة: هيكل تحميل للصور + زر المزيد ── */
-.gal-slide img,.ci-img{background:linear-gradient(100deg,#e9ebf1 30%,#f6f7fa 50%,#e9ebf1 70%);background-size:200% 100%;animation:kshim 1.2s linear infinite}
+.gal-slide img,.ci-img{background:#151a27}
 @keyframes kshim{to{background-position:-200% 0}}
 .morebtn{display:block;margin:14px auto;padding:10px 22px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.gal-slide img,.ci-img{animation:none}}
@@ -668,7 +667,7 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .p-offer{display:inline-flex;align-items:center;gap:4px;width:fit-content;margin-top:2px;
   font-size:.63rem;font-weight:800;color:#fecdd3;padding:3px 9px;border-radius:9px;
   background:linear-gradient(90deg,rgba(244,63,94,.22),rgba(251,146,60,.14));
-  border:1px solid rgba(251,113,133,.45);animation:offerGlow 2.4s ease-in-out infinite;}
+  border:1px solid rgba(251,113,133,.45);box-shadow:0 0 14px rgba(244,63,94,.28);}
 @keyframes offerGlow{0%,100%{box-shadow:0 0 0 rgba(244,63,94,0)}50%{box-shadow:0 0 16px rgba(244,63,94,.35)}}
 .pcard.has-offer .p-old{font-size:.74rem;color:#fda4af;text-decoration-color:#f43f5e;text-decoration-thickness:2px;}
 
@@ -679,8 +678,9 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
   background:rgba(15,18,27,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border:1px solid rgba(139,92,246,.45);
   box-shadow:0 20px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
-  transition:transform .5s var(--ease);}
-.nextbar.on{transform:translate(-50%,0);}
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .5s var(--ease),opacity .3s,visibility .3s;}
+.nextbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;}
 .nb-thumbs{display:flex;flex-shrink:0;}
 .nb-thumbs img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#1b2030;
   border:2px solid #0f121b;margin-left:-12px;}
@@ -738,16 +738,16 @@ body.has-next .foot{padding-bottom:6.5rem;}
 .fl-wrap.back{animation-name:flInBack;}
 @keyframes flIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes flInBack{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
-.fl-h{display:flex;align-items:center;gap:.55rem;font-size:1.08rem;font-weight:900;color:#fff;margin:.5rem 0 .85rem;}
+.fl-h{display:flex;align-items:center;gap:.5rem;font-size:.98rem;font-weight:900;color:#fff;margin:.5rem 0 .85rem;}
 .fl-h .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(139,92,246,.8);}
 .fl-sub{font-size:.76rem;color:var(--muted);margin:-.5rem 0 .9rem;line-height:1.7;}
-.fl-card{background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);border-radius:20px;
-  padding:1rem;margin-bottom:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.fl-card{background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);border-radius:16px;
+  padding:.85rem;margin-bottom:.7rem;box-shadow:0 10px 30px rgba(0,0,0,.25);}
 
 /* المنتجات المختارة */
-.fl-item{display:flex;align-items:center;gap:.8rem;padding:.75rem;border-radius:18px;margin-bottom:.6rem;
+.fl-item{display:flex;align-items:center;gap:.7rem;padding:.6rem;border-radius:16px;margin-bottom:.5rem;
   background:linear-gradient(165deg,#191e2e,#131722);border:1px solid var(--border);}
-.fl-item img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#1b2030;}
+.fl-item img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#1b2030;}
 .fl-item-info{flex:1;min-width:0;}
 .fl-item-info b{display:block;font-size:.88rem;font-weight:800;color:#fff;line-height:1.3;}
 .fl-item-info small{display:block;font-size:.7rem;color:var(--cyn);margin-top:1px;}
@@ -777,29 +777,29 @@ body.has-next .foot{padding-bottom:6.5rem;}
 
 /* بطاقات الخيارات */
 .fl-opt{position:relative;display:block;width:100%;text-align:right;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--txt);
-  padding:1rem 1rem .9rem;border-radius:20px;margin-bottom:.75rem;
+  padding:.75rem .85rem .7rem;border-radius:16px;margin-bottom:.55rem;
   background:linear-gradient(165deg,#191e2e,#131722);border:1.5px solid var(--border);
   transition:border-color .3s,background .3s,box-shadow .3s,transform .25s var(--ease);}
 .fl-opt:hover{border-color:rgba(167,139,250,.45);}
 .fl-opt:active{transform:scale(.99);}
 .fl-opt.sel{border-color:#a78bfa;background:linear-gradient(165deg,rgba(139,92,246,.18),rgba(6,182,212,.07) 70%,#131722);
   box-shadow:0 12px 34px rgba(139,92,246,.2);}
-.fl-ck{position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);
+.fl-ck{position:absolute;top:11px;left:11px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);
   display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:900;color:transparent;transition:all .3s var(--ease);}
 .fl-opt.sel .fl-ck{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(139,92,246,.55);}
-.fl-opt-t{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding-left:34px;font-size:.98rem;font-weight:900;color:#fff;}
-.fl-bdg{font-size:.6rem;font-weight:800;padding:2px 9px;border-radius:9px;white-space:nowrap;}
+.fl-opt-t{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding-left:30px;font-size:.86rem;font-weight:900;color:#fff;}
+.fl-bdg{font-size:.56rem;font-weight:800;padding:1px 7px;border-radius:9px;white-space:nowrap;}
 .fl-bdg.g{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(110,231,183,.4);}
 .fl-bdg.v{background:rgba(139,92,246,.2);color:#d8b4fe;border:1px solid rgba(196,181,253,.4);}
 .fl-bdg.r{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(253,164,175,.4);}
 .fl-bdg.d{background:#1e293b;color:#e2e8f0;border:1px solid rgba(226,232,240,.3);}
 .fl-bdg.b{background:rgba(37,99,235,.25);color:#bfdbfe;border:1px solid rgba(147,197,253,.45);}
 .fl-bdg.a{background:rgba(251,191,36,.16);color:#fde68a;border:1px solid rgba(253,230,138,.4);}
-.fl-opt-d{font-size:.76rem;color:var(--muted);line-height:1.75;margin:.4rem 0 .55rem;}
-.fl-opt-p{font-size:.9rem;font-weight:900;color:var(--amb);}
+.fl-opt-d{font-size:.68rem;color:var(--muted);line-height:1.6;margin:.3rem 0 .4rem;}
+.fl-opt-p{font-size:.8rem;font-weight:900;color:var(--amb);}
 .fl-opt-p.free{color:#34d399;}
 .fl-opt-feat{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.15rem 0 .55rem;}
-.fl-opt-feat span{font-size:.64rem;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:2px 8px;}
+.fl-opt-feat span{font-size:.6rem;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:2px 8px;}
 
 /* جدول الفحص */
 .fl-rx{margin:-.25rem 0 .85rem;padding:.9rem;border-radius:18px;border:1px solid rgba(167,139,250,.35);
@@ -814,12 +814,12 @@ body.has-next .foot{padding-bottom:6.5rem;}
 .fl-rx-g input:focus{border-color:var(--vio);}
 
 /* بيانات التوصيل */
-.fl-f{margin-bottom:.8rem;}
+.fl-f{margin-bottom:.65rem;}
 .fl-f:last-child{margin-bottom:0;}
 .fl-f label{display:block;font-size:.76rem;font-weight:800;color:#e2e8f0;margin-bottom:.32rem;}
 .fl-f label em{font-style:normal;color:#f87171;margin-right:2px;}
 .fl-f label small{font-weight:600;color:var(--muted);}
-.fl-in{width:100%;padding:.82rem .95rem;border-radius:14px;border:1px solid var(--border);background:#0f121b;color:#fff;
+.fl-in{width:100%;padding:.68rem .85rem;border-radius:12px;border:1px solid var(--border);background:#0f121b;color:#fff;
   font-family:'Cairo',sans-serif;font-size:.86rem;outline:none;transition:border-color .25s,box-shadow .25s;}
 .fl-in::placeholder{color:#5b6476;}
 .fl-in:focus{border-color:var(--vio);box-shadow:0 0 0 4px rgba(139,92,246,.16);}
@@ -894,6 +894,7 @@ select.fl-in option{background:#141824;}
 .lb-ov .lb-dots{bottom:118px;}
 .lb-ov .lb-counter{bottom:84px;}
 .lb-ov .lb-img{max-height:72vh;}
+.auth-modal:not(.on) *,.flow:not(.on) *,.lb-ov:not(.on) *{animation-play-state:paused!important;}
 </style>
 </head>
 <body>
@@ -1684,11 +1685,11 @@ const LENS_OPTS=[
   {id:102,name:"عدسات فوتوكرومك",badge:"<span class='fl-bdg d'>في الليل والنهار</span>",price:30000,
    desc:"عدسات طبية يتغير لونها تلقائيًا وتتحول إلى لون داكن عند التعرض للشمس وتعود شفافة عند الانتقال إلى الظل أو الداخل."},
   {id:103,name:"عدسات LTL الإيطالية",badge:"<span class='fl-bdg r'>الخيار المثالي</span>",price:80000,
-   desc:"عدسات إيطالية مثالية لمستخدمي الشاشات لساعات طويلة. مقاومة للخدش. التقليل من تشكل الضباب. التقليل من وهج الضوء. الحماية من الأشعة فوق البنفسجية (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"},
+   desc:"عدسات إيطالية مثالية لمستخدمي الشاشات لساعات طويلة. مقاومة للخدش. التقليل من تشكل الضباب. التقليل من وهج الضوء. الحماية من الأشعة فوق البنفسجية"},
   {id:104,name:"عدسات Zeiss الألمانية",badge:"<span class='fl-bdg b'>جودة ألمانية 🏆</span>",price:200000,
-   desc:"أعلى جودة عدسات في العالم - تقنية BlueGuard الألمانية لأقصى حماية وراحة. مقاومة عالية للخدش. التقليل من تشكل الضباب. مقاومة للانعكاسات. منطقة رؤية واسعة باستخدام 700 نقطة بؤرية. مقاومة للبقع والغبار. رقيقة وخفيفة الوزن. حماية من الأشعة فوق البنفسجية. ضمان لمدة 12 شهر (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"},
+   desc:"أعلى جودة عدسات في العالم - تقنية BlueGuard الألمانية لأقصى حماية وراحة. مقاومة عالية للخدش. التقليل من تشكل الضباب. مقاومة للانعكاسات. منطقة رؤية واسعة باستخدام 700 نقطة بؤرية. مقاومة للبقع والغبار. رقيقة وخفيفة الوزن. حماية من الأشعة فوق البنفسجية. ضمان لمدة 12 شهر"},
   {id:105,name:"عدسات Transitions",badge:"<span class='fl-bdg a'>حماية مزدوجة ☀️</span>",price:220000,
-   desc:"نظارة واحدة لكل الظروف تتلون بسرعة فائقة عند التعرض لأشعة الشمس وتعود شفافة بالداخل خلال دقائق. حماية من الشاشات. حماية من الأشعة فوق البنفسجية (يتطلب دفع جزء من المبلغ لتأكيد الطلب)"}
+   desc:"نظارة واحدة لكل الظروف تتلون بسرعة فائقة عند التعرض لأشعة الشمس وتعود شفافة بالداخل خلال دقائق. حماية من الشاشات. حماية من الأشعة فوق البنفسجية"}
 ];
 function lensSel(){ return LENS_OPTS.find(function(l){return l.id===lensChoice;})||null; }
 function sunQty(){ return cart.reduce(function(s,c){var p=prodOf(c.id);return s+((p&&p.category==="نظارات شمسية")?c.qty:0);},0); }
@@ -2357,7 +2358,7 @@ function goHero(i){
 
 /* ─── STARFIELD ─── */
 (function(){
-  var c=document.getElementById("bgc"); if(!c) return;
+  var c=document.getElementById("bgc"); if(!c||getComputedStyle(c).display==="none") return;
   var ctx=c.getContext("2d"),W,H,stars=[],meteors=[];
   function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
   resize(); window.addEventListener("resize",resize);
