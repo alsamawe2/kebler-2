@@ -1,0 +1,8 @@
+# GitHub Pages: ملفات بالريبو ما لازم تنزل على الموقع (originals وحدها 51MB)
+exclude:
+  - originals
+  - tests
+  - worker.js
+  - wrangler.jsonc
+  - README.md
+  - SECURITY.md
