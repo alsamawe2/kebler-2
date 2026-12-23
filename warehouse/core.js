@@ -97,19 +97,34 @@ function setPerson(db, r, oldId) {
   if (!id) fail('الآيدي مطلوب');
   if (name.split(' ').length < 3) fail('الاسم لازم يكون ثلاثي: ' + (name || id));
   if (id !== oldId && find(db.people, 'id', id)) fail('الآيدي ' + id + ' مسجل لموظف ثاني');
-  var p = oldId ? find(db.people, 'id', oldId) : null;
-  if (oldId && !p) fail('الموظف غير موجود');
-  if (!p) { p = { sizes: {} }; db.people.push(p); }
-  if (oldId && oldId !== id) db.moves.forEach(function (m) { if (m.person === oldId) m.person = id; });
-  p.id = id; p.name = name; p.note = text(r.note);
+  var p = oldId ? find(db.people, 'id', oldId) : { sizes: {} };
+  if (!p) fail('الموظف غير موجود');
+  var sizes = {};
   db.types.forEach(function (t) {
-    if (t.sizes.length === 1) { p.sizes[t.key] = t.sizes[0]; return; }
-    if (r.sizes[t.key] === undefined) { p.sizes[t.key] = p.sizes[t.key] || ''; return; }
+    if (t.sizes.length === 1) { sizes[t.key] = t.sizes[0]; return; }
+    if (r.sizes[t.key] === undefined) { sizes[t.key] = p.sizes[t.key] || ''; return; }
     var s = text(r.sizes[t.key]);
     var match = t.sizes.find(function (x) { return sizeKey(x) === sizeKey(s); });
     if (s && !match) fail('قياس ' + s + ' غير معرّف لـ' + t.name);
-    p.sizes[t.key] = match || '';
+    sizes[t.key] = match || '';
   });
+  if (!oldId) db.people.push(p);
+  else if (oldId !== id) db.moves.forEach(function (m) { if (m.person === oldId) m.person = id; });
+  p.id = id; p.name = name; p.sizes = sizes;
+  if (r.note !== undefined || !oldId) p.note = text(r.note);
+}
+
+// فحص قائمة استيراد: الصحيح جاهز، والخطأ مع رقم صفه بالملف
+function checkPeople(source, rows) {
+  var db = JSON.parse(JSON.stringify(source)), seen = {}, out = { good: [], bad: [] };
+  rows.forEach(function (r) {
+    try {
+      if (seen['#' + r.id]) fail('الآيدي مكرر بالملف: ' + r.id);
+      setPerson(db, r, find(db.people, 'id', r.id) ? r.id : '');
+      seen['#' + r.id] = true; out.good.push(r);
+    } catch (e) { out.bad.push(r.row + '. ' + e.message); }
+  });
+  return out;
 }
 
 // ينفذ عملية وحدة ويرجع نسخة جديدة؛ أي خطأ يلغي العملية كاملة
@@ -218,7 +233,7 @@ function fromSheets(s) {
     if (t && t.sizes.indexOf(r.size) < 0) t.sizes.push(r.size);
   });
   db.types.slice().forEach(function (t) { setType(db, t); });
-  db.people = peopleRows(db, s[2]);
+  db.people = peopleRows(db, s[2]).map(function (p) { delete p.row; return p; });
   db.moves = body(3).map(function (r) {
     return { op: text(r[0]), date: text(r[1]), type: text(r[2]), code: text(r[3]), stock: Number(r[4]) || 0, held: Number(r[5]) || 0, person: text(r[6]), name: text(r[7]), note: text(r[8]), by: text(r[9]), ref: text(r[10]) };
   });
@@ -237,12 +252,12 @@ function peopleRows(db, rows) {
   var cols = db.types.map(function (t) {
     return head.findIndex(function (h) { return h === t.name || h.toUpperCase() === t.key || h.indexOf('[' + t.key + ']') >= 0; });
   });
-  return rows.slice(1).filter(function (r) { return text(r[id]) || text(r[name]); }).map(function (r) {
-    var p = { id: text(r[id]), name: text(r[name]), sizes: {} };
+  return rows.map(function (r, i) { return { cells: r, row: i + 1 }; }).slice(1).filter(function (x) { return text(x.cells[id]) || text(x.cells[name]); }).map(function (x) {
+    var r = x.cells, p = { row: x.row, id: text(r[id]), name: text(r[name]), sizes: {} };
     if (note >= 0) p.note = text(r[note]);
     db.types.forEach(function (t, i) { if (cols[i] >= 0) p.sizes[t.key] = text(r[cols[i]]); });
     return p;
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, upgrade: upgrade, apply: apply, held: held, shortages: shortages, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };
+if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, upgrade: upgrade, apply: apply, held: held, shortages: shortages, checkPeople: checkPeople, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };

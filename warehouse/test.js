@@ -1,6 +1,6 @@
 // node test.js — يختبر المنطق و Code.gs على شيت وهمي
 const assert = require('assert'), fs = require('fs'), vm = require('vm');
-const { emptyDb, upgrade, apply, held, shortages, toSheets, fromSheets, SHEETS } = require('./core.js');
+const { emptyDb, upgrade, apply, held, shortages, checkPeople, peopleRows, toSheets, fromSheets, SHEETS } = require('./core.js');
 let n = 0, db = emptyDb();
 const run = o => (db = apply(db, { op: 'o' + ++n, ...o }, '2026-01-01 10:00'));
 const qty = c => db.stock.find(r => r.code === c).qty;
@@ -38,6 +38,11 @@ run({ a: 'delPerson', person: '55' });
 no({ a: 'undo', target: ret }, /محذوف/);
 assert(toSheets(db)[3].some(r => r[7] === 'سعد كريم علي'));
 assert.deepEqual(fromSheets(toSheets(db)), db);
+
+// الاستيراد: الصف الخطأ ينرفض برقمه والباقي يمشي، والملاحظة الموجودة ما تنمسح
+const list = checkPeople(db, peopleRows(db, [['الاسم', 'الايدي', 'بدي'], ['علي حسن كاظم', '70', 'xxl'], ['علي حسن', '71', 'L'], ['عمر سعد جاسم', '70', 'L'], ['عمر سعد جاسم', '72', 'Z']]));
+assert.equal(list.good.length, 1);
+assert.deepEqual(list.bad.map(b => b.split('.')[0]), ['3', '4', '5']);
 
 // الحصص، والمطارة بقياس واحد تلقائي، وترقية بيانات النسخة السابقة
 assert.deepEqual(db.types.map(t => t.name + t.kit), ['بدي3', 'بجامة2', 'خوذة1', 'مطارة1', 'قمصلة1']);
