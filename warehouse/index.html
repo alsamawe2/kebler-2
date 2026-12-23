@@ -83,7 +83,7 @@ async function send(op) {
     if (r.error) throw Error(r.error);
     db = r.db;
   } else {
-    db = load('db', db);
+    db = upgrade(load('db', db));
     if (op) { const next = apply(db, op, nowText()); save('db', next); db = next; }
   }
   custody = {};
@@ -101,6 +101,9 @@ const item = c => db.stock.find(r => r.code === c);
 const label = c => { const r = item(c); return r ? `${esc(type(r.type).name)} <bdi>${esc(r.size)}</bdi>` : esc(c); };
 const person = id => db.people.find(p => p.id === id);
 const has = id => Object.entries(custody[id] || {}).filter(([, n]) => n);
+const got = (id, k) => has(id).reduce((n, [c, x]) => item(c)?.type === k ? n + x : n, 0);
+const left = (id, t) => Math.max(0, t.kit - got(id, t.key));
+const sized = () => db.types.filter(t => t.sizes.length > 1);
 const signed = n => `<bdi class="${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${n}</bdi>`;
 const options = (list, sel, empty) => (empty ? `<option value="">${empty}</option>` : '') + list.map(s => `<option${s === sel ? ' selected' : ''}>${esc(s)}</option>`).join('');
 const table = (head, rows, none) => `<div class="tw"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('') || `<tr><td class="none" colspan="${head.length}">${none}</td></tr>`}</table></div>`;
@@ -128,9 +131,9 @@ const badField = '<label class="c"><input type="checkbox" name="bad">القطع�
 const views = {
   stock: () => db.types.map(t => {
     const rows = db.stock.filter(r => r.type === t.key);
-    const need = s => db.people.filter(p => p.sizes[t.key] === s && !has(p.id).some(([c]) => item(c)?.type === t.key)).length;
-    return `<section><div class="bar"><h2>${esc(t.name)}</h2><span class="mut">${rows.reduce((n, r) => n + r.qty, 0)} قطعة بالمخزن</span><span class="sp"></span><button data-do="receive" data-id="${esc(t.key)}">إدخال شحنة</button></div>
-      <div class="sizes">${rows.map(r => { const n = need(r.size); return `<button data-do="item" data-id="${esc(r.code)}" class="${r.qty <= r.min ? 'low' : ''}"><bdi>${esc(r.size)}</bdi><b>${r.qty}</b><small>${n ? `${n} بانتظار الاستلام` : `الحد ${r.min}`}</small></button>`; }).join('')}</div></section>`;
+    const need = s => db.people.reduce((n, p) => p.sizes[t.key] === s ? n + left(p.id, t) : n, 0);
+    return `<section><div class="bar"><h2>${esc(t.name)}</h2><span class="mut">${rows.reduce((n, r) => n + r.qty, 0)} قطعة بالمخزن · الحصة ${t.kit} لكل موظف</span><span class="sp"></span><button data-do="receive" data-id="${esc(t.key)}">إدخال شحنة</button></div>
+      <div class="sizes">${rows.map(r => { const n = need(r.size); return `<button data-do="item" data-id="${esc(r.code)}" class="${r.qty <= r.min || r.qty < n ? 'low' : ''}"><bdi>${esc(r.size)}</bdi><b>${r.qty}</b><small>${n ? `مطلوب ${n}` : `الحد ${r.min}`}</small></button>`; }).join('')}</div></section>`;
   }).join('') || '<p class="mut">ماكو أصناف. ضيف صنف من الإعدادات.</p>',
 
   people: () => `<div class="bar"><input id="q" type="search" placeholder="بحث بالاسم أو الآيدي" aria-label="بحث" value="${esc(q)}"><button class="p" data-do="person">موظف جديد</button><button data-do="import">استيراد Excel</button></div><div id="list"></div>`,
@@ -148,14 +151,14 @@ const views = {
   moves: () => `<div class="bar"><input id="q" type="search" placeholder="بحث بالموظف أو الصنف أو نوع الحركة" aria-label="بحث" value="${esc(q)}"></div><div id="list"></div>`,
 
   setup: () => `<section><div class="bar"><h2>الأصناف والقياسات</h2><span class="sp"></span><button data-do="type">صنف جديد</button></div>`
-    + table(['الصنف', 'الرمز', 'القياسات', ''], db.types.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.key)}</td><td style="white-space:normal"><bdi>${t.sizes.map(esc).join(' · ')}</bdi></td><td class="e"><button data-do="type" data-id="${esc(t.key)}">تعديل</button></td></tr>`), 'ماكو أصناف')
+    + table(['الصنف', 'الرمز', 'حصة الموظف', 'القياسات', ''], db.types.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.key)}</td><td class="n">${t.kit}</td><td style="white-space:normal"><bdi>${t.sizes.map(esc).join(' · ')}</bdi></td><td class="e"><button data-do="type" data-id="${esc(t.key)}">تعديل</button></td></tr>`), 'ماكو أصناف')
     + `</section><section><div class="bar"><h2>ملف Excel</h2></div><div class="bar"><button data-do="export">تصدير كل البيانات</button>${conf.url ? '' : '<button data-do="import">استيراد موظفين أو نسخة كاملة</button>'}</div></section>
     <section><div class="bar"><h2>الربط بالشيت</h2><span class="mut">${conf.url ? 'مفعّل' : 'غير مفعّل'}</span></div><div class="bar"><button data-do="conf">الرابط والمفتاح واسم المسؤول</button></div></section>`
 };
 
 const lists = {
-  people: () => table(['الآيدي', 'الاسم الثلاثي', ...db.types.map(t => esc(t.name)), 'العهدة', ''],
-    db.people.filter(p => norm(p.name + ' ' + p.id).includes(norm(q.trim()))).map(p => `<tr><td class="n"><bdi>${esc(p.id)}</bdi></td><td>${esc(p.name)}</td>${db.types.map(t => `<td><bdi>${esc(p.sizes[t.key] || '—')}</bdi></td>`).join('')}<td class="n">${has(p.id).reduce((n, [, x]) => n + x, 0)}</td><td class="e"><button data-do="issue" data-id="${esc(p.id)}">صرف</button> <button data-do="card" data-id="${esc(p.id)}">الملف</button></td></tr>`),
+  people: () => table(['الآيدي', 'الاسم الثلاثي', ...sized().map(t => esc(t.name)), 'المستلم من الحصة', ''],
+    db.people.filter(p => norm(p.name + ' ' + p.id).includes(norm(q.trim()))).map(p => `<tr><td class="n"><bdi>${esc(p.id)}</bdi></td><td>${esc(p.name)}</td>${sized().map(t => `<td><bdi>${esc(p.sizes[t.key] || '—')}</bdi></td>`).join('')}<td class="n">${db.types.map(t => left(p.id, t)).some(Boolean) ? `${db.types.reduce((n, t) => n + t.kit - left(p.id, t), 0)} من ${db.types.reduce((n, t) => n + t.kit, 0)}` : 'كاملة'}</td><td class="e"><button data-do="issue" data-id="${esc(p.id)}">صرف</button> <button data-do="card" data-id="${esc(p.id)}">الملف</button></td></tr>`),
     db.people.length ? 'ماكو نتيجة مطابقة' : 'ماكو موظفين بعد. ضيف موظف، أو استورد ملف Excel بيه أعمدة: الآيدي، الاسم الثلاثي، وعمود لكل صنف.'),
   moves: () => {
     const undone = new Set(db.moves.map(m => m.ref)), seen = new Set();
@@ -186,19 +189,19 @@ const actions = {
 
   person: id => { const p = person(id) || { sizes: {} };
     ask(id ? 'تعديل موظف' : 'موظف جديد', `<label>الآيدي<input name="id" value="${esc(p.id)}" required></label><label>الاسم الثلاثي<input name="name" value="${esc(p.name)}" required></label>
-      <div class="g">${db.types.map(t => `<label>قياس ${esc(t.name)}<select name="s.${esc(t.key)}">${options(t.sizes, p.sizes[t.key], 'غير محدد')}</select></label>`).join('')}</div><label>ملاحظة<input name="note" value="${esc(p.note)}"></label>`,
-      f => ({ a: 'person', old: id, id: f.get('id'), name: f.get('name'), note: f.get('note'), sizes: Object.fromEntries(db.types.map(t => [t.key, f.get('s.' + t.key)])) }),
+      <div class="g">${sized().map(t => `<label>قياس ${esc(t.name)}<select name="s.${esc(t.key)}">${options(t.sizes, p.sizes[t.key], 'غير محدد')}</select></label>`).join('')}</div><label>ملاحظة<input name="note" value="${esc(p.note)}"></label>`,
+      f => ({ a: 'person', old: id, id: f.get('id'), name: f.get('name'), note: f.get('note'), sizes: Object.fromEntries(sized().map(t => [t.key, f.get('s.' + t.key)])) }),
       'حفظ', id ? `<button type="button" class="bad" data-do="delPerson" data-id="${esc(id)}">حذف</button>` : ''); },
   delPerson: id => ask(`حذف ${esc(person(id).name)}؟`, '<p>تبقى حركاته السابقة بالسجل.</p>', () => ({ a: 'delPerson', person: id }), 'حذف الموظف'),
 
   card: id => { const p = person(id), h = has(id);
     ask(esc(p.name), `<p class="mut">الآيدي <bdi>${esc(p.id)}</bdi>${p.note ? ' · ' + esc(p.note) : ''}</p>
-      <div>${db.types.map(t => `<div class="row"><span>قياس ${esc(t.name)}</span><b><bdi>${esc(p.sizes[t.key] || 'غير محدد')}</bdi></b></div>`).join('')}</div>
+      <div>${db.types.map(t => `<div class="row"><span>${esc(t.name)} <b><bdi>${esc(p.sizes[t.key] || 'بدون قياس')}</bdi></b></span><span class="mut" style="flex:none">مستلم ${got(id, t.key)} من ${t.kit}</span></div>`).join('')}</div>
       <h2 style="margin-top:20px">العهدة الحالية</h2>${h.map(([c, n]) => `<div class="row"><span>${label(c)} × ${n}</span><button type="button" data-do="swap" data-id="${esc(id)}" data-code="${esc(c)}">تبديل</button><button type="button" data-do="giveBack" data-id="${esc(id)}" data-code="${esc(c)}">إرجاع</button></div>`).join('') || '<p class="mut">ما مستلم شي.</p>'}`,
       null, '', `<button type="button" data-do="issue" data-id="${esc(id)}">صرف</button><button type="button" data-do="person" data-id="${esc(id)}">تعديل البيانات</button>`); },
 
-  issue: id => { const p = person(id), got = new Set(has(id).map(([c]) => item(c)?.type));
-    ask(`صرف إلى ${esc(p.name)}`, db.types.map(t => `<div class="g"><label>${esc(t.name)}<select name="s.${esc(t.key)}"><option value="">بدون</option>${db.stock.filter(r => r.type === t.key).map(r => `<option value="${esc(r.code)}"${r.size === p.sizes[t.key] ? ' selected' : ''}>${esc(r.size)} (متوفر ${r.qty})</option>`).join('')}</select></label><label>الكمية<input type="number" min="0" name="q.${esc(t.key)}" value="${p.sizes[t.key] && !got.has(t.key) ? 1 : 0}"></label></div>`).join('') + noteField,
+  issue: id => { const p = person(id);
+    ask(`صرف إلى ${esc(p.name)}`, db.types.map(t => `<div class="g"><label>${esc(t.name)}<select name="s.${esc(t.key)}"><option value="">بدون</option>${db.stock.filter(r => r.type === t.key).map(r => `<option value="${esc(r.code)}"${r.size === p.sizes[t.key] ? ' selected' : ''}>${esc(r.size)} (متوفر ${r.qty})</option>`).join('')}</select></label><label>الكمية<input type="number" min="0" name="q.${esc(t.key)}" value="${p.sizes[t.key] ? left(id, t) : 0}"></label></div>`).join('') + noteField,
       f => ({ a: 'issue', person: id, note: f.get('note'), lines: db.types.filter(t => f.get('s.' + t.key)).map(t => ({ code: f.get('s.' + t.key), qty: f.get('q.' + t.key) })) }), 'صرف'); },
 
   swap: (id, code) => { const r = item(code), p = person(id);
@@ -219,8 +222,8 @@ const actions = {
   undo: op => ask('إلغاء هذه العملية؟', `${db.moves.filter(m => m.op === op).map(m => `<div class="row"><span>${esc(m.type)}: ${label(m.code)}</span>${signed(m.stock)}</div>`).join('')}<p class="mut">تتسجل حركة عكسية، والأصلية تبقى بالسجل.</p>`, () => ({ a: 'undo', target: op }), 'إلغاء العملية'),
 
   type: id => { const t = type(id) || { sizes: [] };
-    ask(id ? 'تعديل صنف' : 'صنف جديد', `${id ? '' : '<label>الرمز (إنكليزي، ثابت بعد الحفظ)<input name="key" dir="ltr" placeholder="SHO" required></label>'}<label>اسم الصنف<input name="name" value="${esc(t.name)}" required></label><label>القياسات، مفصولة بفارزة<input name="sizes" dir="ltr" value="${esc(t.sizes.join(', '))}" required></label>`,
-      f => ({ a: 'type', isNew: !id, key: id || f.get('key'), name: f.get('name'), sizes: f.get('sizes').split(/[,،]/) }), 'حفظ', id ? `<button type="button" class="bad" data-do="delType" data-id="${esc(id)}">حذف</button>` : ''); },
+    ask(id ? 'تعديل صنف' : 'صنف جديد', `${id ? '' : '<label>الرمز (إنكليزي، ثابت بعد الحفظ)<input name="key" dir="ltr" placeholder="SHO" required></label>'}<label>اسم الصنف<input name="name" value="${esc(t.name)}" required></label><label>القياسات، مفصولة بفارزة<input name="sizes" dir="ltr" value="${esc(t.sizes.join(', '))}" required></label><label>حصة كل موظف<input name="kit" type="number" min="0" value="${t.kit || 0}" required></label>`,
+      f => ({ a: 'type', isNew: !id, key: id || f.get('key'), name: f.get('name'), kit: f.get('kit'), sizes: f.get('sizes').split(/[,،]/) }), 'حفظ', id ? `<button type="button" class="bad" data-do="delType" data-id="${esc(id)}">حذف</button>` : ''); },
   delType: id => ask(`حذف ${esc(type(id).name)}؟`, '<p>ينحذف الصنف وقياساته من ملفات الموظفين.</p>', () => ({ a: 'delType', key: id }), 'حذف الصنف'),
 
   conf: () => ask('الربط بالشيت', `<label>اسم المسؤول (يظهر بالحركات)<input name="by" value="${esc(conf.by)}"></label><label>رابط Apps Script (فارغ = حفظ على هذا الجهاز)<input name="url" type="url" dir="ltr" value="${esc(conf.url)}"></label><label>المفتاح<input name="key" type="password" dir="ltr" autocomplete="off" value="${esc(conf.key)}"></label>`,

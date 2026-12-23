@@ -1,15 +1,28 @@
 // منطق المخزن — نفس الملف يشتغل بالمتصفح وداخل Apps Script (كملف Core.gs)
 
-var DEFAULT_TYPES = [
-  { key: 'UNI', name: 'زي', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] },
-  { key: 'HLM', name: 'خوذة', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] },
-  { key: 'PJM', name: 'بجامة', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] }
+var WEAR = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
+var DEFAULT_TYPES = [ // kit = حصة كل موظف
+  { key: 'BDY', name: 'بدي', sizes: WEAR, kit: 3 },
+  { key: 'PJM', name: 'بجامة', sizes: WEAR, kit: 2 },
+  { key: 'HLM', name: 'خوذة', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'], kit: 1 },
+  { key: 'BTL', name: 'مطارة', sizes: ['موحد'], kit: 1 },
+  { key: 'JKT', name: 'قمصلة', sizes: WEAR, kit: 1 }
 ];
 var SHEETS = ['الأصناف', 'المخزون', 'الموظفون', 'الحركات', 'الجرد'];
 
 function emptyDb() {
   var db = { types: [], stock: [], people: [], moves: [], counts: [] };
   DEFAULT_TYPES.forEach(function (t) { setType(db, t); });
+  return db;
+}
+
+// بيانات محفوظة قبل إضافة الحصص: تنضاف الأصناف الناقصة وحصصها، والقديم يبقى
+function upgrade(db) {
+  if (db.types.length && db.types.every(function (t) { return t.kit === undefined; })) DEFAULT_TYPES.forEach(function (d) {
+    var cur = db.types.find(function (t) { return t.key === d.key || t.name === d.name; });
+    if (cur) cur.kit = d.kit; else setType(db, d);
+  });
+  db.types.forEach(function (t) { t.kit = t.kit || 0; });
   return db;
 }
 
@@ -41,10 +54,12 @@ function setType(db, t) {
   if (cur) {
     cur.sizes.forEach(function (s) { if (sizes.indexOf(s) < 0) dropSize(db, cur, s); });
     cur.name = name; cur.sizes = sizes;
+    if (t.kit !== undefined) cur.kit = whole(t.kit, 0);
   } else {
-    db.types.push({ key: key, name: name, sizes: sizes });
+    db.types.push({ key: key, name: name, sizes: sizes, kit: whole(t.kit || 0, 0) });
     db.people.forEach(function (p) { p.sizes[key] = ''; });
   }
+  if (sizes.length === 1) db.people.forEach(function (p) { p.sizes[key] = sizes[0]; });
   var rows = sizes.map(function (s) {
     var code = key + '-' + s;
     return find(db.stock, 'code', code) || { code: code, type: key, size: s, qty: 0, min: 5 };
@@ -71,6 +86,7 @@ function setPerson(db, r, oldId) {
   if (oldId && oldId !== id) db.moves.forEach(function (m) { if (m.person === oldId) m.person = id; });
   p.id = id; p.name = name; p.note = text(r.note);
   db.types.forEach(function (t) {
+    if (t.sizes.length === 1) { p.sizes[t.key] = t.sizes[0]; return; }
     if (r.sizes[t.key] === undefined) { p.sizes[t.key] = p.sizes[t.key] || ''; return; }
     var s = text(r.sizes[t.key]);
     var match = t.sizes.find(function (x) { return sizeKey(x) === sizeKey(s); });
@@ -159,7 +175,7 @@ function toSheets(db) {
   var names = {};
   db.people.forEach(function (p) { names[p.id] = p.name; });
   return [
-    [['الرمز', 'الصنف', 'القياسات']].concat(db.types.map(function (t) { return [t.key, t.name, t.sizes.join(', ')]; })),
+    [['الرمز', 'الصنف', 'القياسات', 'حصة الموظف']].concat(db.types.map(function (t) { return [t.key, t.name, t.sizes.join(', '), t.kit]; })),
     [['الكود', 'الصنف', 'القياس', 'الرصيد', 'حد الطلب']].concat(db.stock.map(function (r) { return [r.code, typeName(r.type), r.size, r.qty, r.min]; })),
     [['الآيدي', 'الاسم الثلاثي', 'ملاحظة'].concat(db.types.map(function (t) { return t.name + ' [' + t.key + ']'; }))]
       .concat(db.people.map(function (p) { return [p.id, p.name, p.note].concat(db.types.map(function (t) { return p.sizes[t.key] || ''; })); })),
@@ -173,7 +189,7 @@ function toSheets(db) {
 function fromSheets(s) {
   function body(i) { return s[i].slice(1).filter(function (r) { return text(r[0]); }); }
   var db = { types: [], stock: [], people: [], moves: [], counts: [] };
-  db.types = body(0).map(function (r) { return { key: text(r[0]), name: text(r[1]), sizes: text(r[2]).split(/[,،]/).map(text).filter(Boolean) }; });
+  db.types = body(0).map(function (r) { return { key: text(r[0]), name: text(r[1]), sizes: text(r[2]).split(/[,،]/).map(text).filter(Boolean), kit: text(r[3]) === '' ? undefined : Number(r[3]) || 0 }; });
   db.stock = body(1).map(function (r) {
     var code = text(r[0]);
     return { code: code, type: code.split('-')[0], size: text(r[2]), qty: Number(r[3]) || 0, min: Number(r[4]) || 0 };
@@ -191,7 +207,7 @@ function fromSheets(s) {
   db.counts = body(4).map(function (r) {
     return { op: text(r[0]), date: text(r[1]), code: text(r[2]), system: Number(r[3]) || 0, counted: Number(r[4]) || 0, note: text(r[6]), by: text(r[7]) };
   });
-  return db;
+  return upgrade(db);
 }
 
 // يقرأ جدول موظفين حسب عناوين الأعمدة، بأي ترتيب
@@ -211,4 +227,4 @@ function peopleRows(db, rows) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, apply: apply, held: held, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };
+if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, upgrade: upgrade, apply: apply, held: held, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };
