@@ -1,46 +1,55 @@
-// Google Apps Script — الصقه في Extensions > Apps Script داخل الشيت، ثم Deploy > Web app
-const KEY = 'غيّر-هذا-المفتاح';
-const sh = n => SpreadsheetApp.getActive().getSheetByName(n);
-const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+// يحتاج ملف ثاني بنفس المشروع اسمه Core.gs يحتوي core.js كما هو
 
-function setup() { // شغّلها مرة وحدة لإنشاء الورقتين
+function setup() { // شغّلها مرة وحدة: تنشئ الأوراق وتطبع المفتاح
+  const ss = SpreadsheetApp.getActive(), props = PropertiesService.getScriptProperties();
+  const found = SHEETS.filter(n => ss.getSheetByName(n)).length;
+  if (found && found < SHEETS.length) throw new Error('بعض الأوراق ناقصة أو متغير اسمها، المطلوب: ' + SHEETS.join('، '));
+  if (!found) save_(emptyDb(), SHEETS.map(() => []));
+  if (!props.getProperty('KEY')) props.setProperty('KEY', Utilities.getUuid());
+  console.log('المفتاح: ' + props.getProperty('KEY'));
+}
+
+function read_() {
   const ss = SpreadsheetApp.getActive();
-  const a = ss.getSheetByName('Items') || ss.insertSheet('Items');
-  a.getRange(1, 1, 1, 6).setValues([['الكود', 'الصنف', 'النوع', 'المقاس', 'الكمية', 'حد الطلب']]);
-  a.getRange(2, 1, 3, 6).setValues([
-    ['UNI-M', 'زي موحد', 'زي', 'M', 40, 10],
-    ['HLM-01', 'خوذة سلامة', 'خوذة', 'موحد', 25, 5],
-    ['PJM-L', 'بجامة', 'بجامة', 'L', 30, 8]]);
-  (ss.getSheetByName('Moves') || ss.insertSheet('Moves'))
-    .getRange(1, 1, 1, 5).setValues([['التاريخ', 'الكود', 'الحركة', 'الكمية', 'ملاحظة']]);
+  return SHEETS.map(n => ss.getSheetByName(n).getDataRange().getValues());
 }
 
-function items() {
-  const v = sh('Items').getDataRange().getValues(); v.shift();
-  return v.filter(r => r[0]).map(r => ({ code: r[0], name: r[1], cat: r[2], size: r[3], qty: r[4], min: r[5] }));
-}
-
-function doGet(e) {
-  return e.parameter.key === KEY ? out({ items: items() }) : out({ error: 'key' });
+// يكتب فقط من أول صف تغيّر
+function save_(db, before) {
+  const ss = SpreadsheetApp.getActive();
+  toSheets(db).forEach((rows, i) => {
+    const old = before[i];
+    let from = rows.findIndex((r, j) => !old[j] || r.map(String).join('\t') !== old[j].slice(0, r.length).map(String).join('\t'));
+    if (from < 0) from = rows.length;
+    if (from === rows.length && old.length <= rows.length) return;
+    const sheet = ss.getSheetByName(SHEETS[i]) || ss.insertSheet(SHEETS[i]).setRightToLeft(true), width = rows[0].length;
+    if (old.length > from) sheet.getRange(from + 1, 1, old.length - from, sheet.getLastColumn()).clearContent();
+    if (from === rows.length) return;
+    const part = rows.slice(from), missing = rows.length - sheet.getMaxRows();
+    if (missing > 0) sheet.insertRowsAfter(sheet.getMaxRows(), missing);
+    sheet.getRange(from + 1, 1, part.length, width)
+      .setNumberFormats(part.map(r => r.map(v => typeof v === 'number' ? '0' : '@'))) // نص: يحفظ أصفار الآيدي ويمنع المعادلات
+      .setValues(part);
+    sheet.setFrozenRows(1);
+  });
 }
 
 function doPost(e) {
-  const d = JSON.parse(e.postData.contents);
-  if (d.key !== KEY) return out({ error: 'key' });
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  const lock = LockService.getScriptLock();
   try {
-    const s = sh('Items');
-    if (d.action === 'add') {
-      s.appendRow([d.code, d.name, d.cat, d.size, +d.qty || 0, +d.min || 0]);
-    } else if (d.action === 'move') {
-      const rows = s.getDataRange().getValues();
-      const i = rows.findIndex((r, j) => j && r[0] == d.code);
-      if (i < 0) return out({ error: 'notfound' });
-      const q = +d.qty * (d.type === 'out' ? -1 : 1);
-      if (rows[i][4] + q < 0) return out({ error: 'insufficient' });
-      s.getRange(i + 1, 5).setValue(rows[i][4] + q);
-      sh('Moves').appendRow([new Date(), d.code, d.type === 'out' ? 'صرف' : 'إدخال', +d.qty, d.note || '']);
+    const o = JSON.parse(e.postData.contents), key = PropertiesService.getScriptProperties().getProperty('KEY');
+    if (!key || o.key !== key) return out({ error: 'المفتاح غير صحيح' });
+    lock.waitLock(20000);
+    const before = read_();
+    let db = fromSheets(before);
+    if (o.op) {
+      db = apply(db, o.op, Utilities.formatDate(new Date(), 'Asia/Baghdad', 'yyyy-MM-dd HH:mm'));
+      save_(db, before);
+      SpreadsheetApp.flush();
     }
-    return out({ items: items() });
+    return out({ db: db });
+  } catch (err) {
+    return out({ error: err.message });
   } finally { lock.releaseLock(); }
 }

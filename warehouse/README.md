@@ -1,12 +1,25 @@
 # مخزن توترز
 
-واجهة ويب (ملف واحد) مربوطة بـ Google Sheets عبر Apps Script. أصناف: زي، خوذة، بجامة.
+جرد مخزن وعهدة موظفين: لكل موظف آيدي واسم ثلاثي وقياساته، مع صرف وتبديل وإرجاع وجرد فعلي.
 
-## الربط
-1. أنشئ Google Sheet جديد.
-2. Extensions → Apps Script، الصق `Code.gs`، غيّر `KEY`، شغّل `setup()` مرة وحدة.
-3. Deploy → New deployment → Web app → Execute as: Me، Access: Anyone → انسخ الرابط.
-4. افتح `index.html` → الإعدادات → الصق الرابط والمفتاح.
+| ملف | الوظيفة |
+|---|---|
+| `index.html` | الواجهة |
+| `core.js` | منطق المخزن، مشترك بين المتصفح والشيت |
+| `Code.gs` | يقرأ ويكتب بـ Google Sheets |
+| `lib/` | قراءة وكتابة Excel (`read-excel-file` 9.3.32، `write-excel-file` 4.1.23، رخصة MIT) |
+| `test.js` | الاختبارات: `node test.js` |
 
-بدون إعدادات يشتغل بوضع تجريبي محلي. الشيت يتنزل Excel من File → Download → .xlsx.
-ورقة `Items` = المخزون، ورقة `Moves` = سجل الحركات.
+## الربط بالشيت
+1. أنشئ Google Sheet، أو ارفع ملف التصدير وافتحه كـ Google Sheet حتى تنتقل بياناتك.
+2. Extensions → Apps Script: الصق `Code.gs`، وأنشئ ملف `Core` والصق بيه `core.js`.
+3. شغّل `setup` مرة وحدة وانسخ المفتاح من Execution log.
+4. Deploy → New deployment → Web app، مع Execute as: Me و Access: Anyone. انسخ الرابط.
+5. بالتطبيق: الإعدادات → الربط بالشيت → الصق الرابط والمفتاح.
+
+المفتاح يعطي صلاحية كاملة على البيانات، فلا ينشر. بدون ربط، البيانات تنحفظ بمتصفح الجهاز فقط.
+
+تعديل أي ملف بـ Apps Script يحتاج Deploy → Manage deployments → New version.
+
+## استيراد الموظفين من Excel
+الأعمدة بأي ترتيب: `الآيدي`، `الاسم الثلاثي`، وعمود باسم كل صنف (`زي`، `خوذة`، `بجامة`).

@@ -3,111 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>مخزن توترز</title>
 <style>
-:root{--bg:#f6f4ef;--ink:#222;--mut:#77736a;--line:#ddd8cc;--acc:#2f5d50;--bad:#b3392b}
+:root{--bg:#f4f4f1;--card:#fff;--ink:#20241f;--mut:#686d64;--line:#d9dad3;--acc:#1f5b4c;--soft:#e8efeb;--bad:#a8321f;--badbg:#faece8}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:18px;margin:0;flex:1}
-main{max-width:860px;margin:0 auto;padding:16px 20px}
-button,input,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 12px;color:inherit}
-button{cursor:pointer}button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:140px}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
-th{font-weight:600;color:var(--mut);font-size:13px}
-td.q{font-weight:700;font-variant-numeric:tabular-nums}tr.low td.q{color:var(--bad)}
-td.a{white-space:nowrap;text-align:left}td.a button{padding:3px 11px}
-#st{color:var(--mut);font-size:13px;margin:8px 0}
-dialog{border:1px solid var(--line);border-radius:6px;padding:18px;min-width:290px}
-dialog::backdrop{background:#0004}
-dialog label{display:block;margin-bottom:10px;font-size:13px;color:var(--mut)}
-dialog input,dialog select{display:block;width:100%;margin-top:3px;color:var(--ink)}
-menu{display:flex;gap:8px;justify-content:flex-start;padding:0;margin:14px 0 0}
+body{margin:0;font:15px/1.55 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px 13px;min-height:36px}
+button:hover{border-color:var(--mut)}button:disabled{opacity:.5;cursor:default}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}button.bad{color:var(--bad)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:7px 10px;min-height:38px;width:100%}
+input[type=checkbox]{width:auto;min-height:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1080px;margin:auto;padding:0 20px}
+.top{display:flex;align-items:baseline;gap:14px;padding-top:14px}
+h1{font-size:19px;margin:0}h2{font-size:16px;margin:0}
+#st{font-size:13px;color:var(--mut)}#st.bad{color:var(--bad)}
+nav{display:flex;gap:22px;overflow-x:auto}
+nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 0;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{padding-top:20px!important;padding-bottom:60px!important}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar>input{flex:1;min-width:190px}.bar>.sp{flex:1}
+.mut{color:var(--mut);font-size:13px}.neg{color:var(--bad)}
+section{margin-bottom:26px}section>.bar{margin-bottom:8px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.sizes button{text-align:right;padding:8px 11px}
+.sizes b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.sizes small{display:block;color:var(--mut);font-size:12px}
+.sizes .low{background:var(--badbg);border-color:#e3bdb4}.sizes .low b{color:var(--bad)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:5px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}th{font-size:13px;font-weight:600;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums}td.e{text-align:left}td input{width:92px}
+td.none{white-space:normal;color:var(--mut);padding:26px;text-align:center}
+bdi,.ltr{unicode-bidi:isolate}
+dialog{border:1px solid var(--line);border-radius:7px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:#0006}
+dialog label{display:block;font-size:13px;color:var(--mut);margin-top:11px}
+dialog label.c{display:flex;gap:8px;align-items:center}
+dialog label input:not([type=checkbox]),dialog label select{margin-top:3px;color:var(--ink);font-size:15px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 10px}
+.err{color:var(--bad);font-size:14px;margin-top:12px;white-space:pre-line}.err:empty{display:none}
+menu{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:18px 0 0}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row>span{flex:1}
 </style>
 </head>
 <body>
-<header><h1>مخزن توترز</h1><button id="add" class="p">+ صنف جديد</button><button id="cfg">الإعدادات</button></header>
-<main>
-  <div class="bar"><input id="q" placeholder="بحث بالاسم أو الكود"><span class="tabs" id="tabs"></span></div>
-  <table><thead><tr><th>الصنف</th><th>المقاس</th><th>الكمية</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-  <div id="st"></div>
-</main>
+<header>
+  <div class="in top"><h1>مخزن توترز</h1><span id="st" role="status"></span></div>
+  <nav class="in" id="nav"></nav>
+</header>
+<main class="in" id="main"></main>
+<dialog id="dlg"><form id="frm"></form></dialog>
+<input type="file" id="file" accept=".xlsx" hidden>
 
-<dialog id="dm"><form method="dialog" id="fm">
-  <b id="mt"></b><br><br>
-  <label>الكمية<input name="qty" type="number" min="1" value="1" required></label>
-  <label>ملاحظة<input name="note"></label>
-  <menu><button class="p">تأكيد</button><button value="x" formnovalidate>إلغاء</button></menu>
-</form></dialog>
-
-<dialog id="da"><form method="dialog" id="fa">
-  <label>الكود<input name="code" required></label>
-  <label>الصنف<input name="name" required></label>
-  <label>النوع<select name="cat"><option>زي<option>خوذة<option>بجامة</select></label>
-  <label>المقاس<input name="size" value="موحد"></label>
-  <label>الكمية الافتتاحية<input name="qty" type="number" min="0" value="0"></label>
-  <label>حد الطلب<input name="min" type="number" min="0" value="5"></label>
-  <menu><button class="p">حفظ</button><button value="x" formnovalidate>إلغاء</button></menu>
-</form></dialog>
-
-<dialog id="dc"><form method="dialog" id="fc">
-  <label>رابط Apps Script (اتركه فارغاً للتجربة المحلية)<input name="url" dir="ltr"></label>
-  <label>المفتاح<input name="key" dir="ltr"></label>
-  <menu><button class="p">حفظ</button><button value="x" formnovalidate>إلغاء</button></menu>
-</form></dialog>
-
+<script src="lib/read-excel-file.min.js"></script>
+<script src="lib/write-excel-file.min.js"></script>
+<script src="core.js"></script>
 <script>
-const $=s=>document.querySelector(s), CATS=['الكل','زي','خوذة','بجامة'];
-const conf=JSON.parse(localStorage.cfg||'{}');
-let items=[], cat='الكل', cur;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const norm = s => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const VIEWS = { stock: 'المخزون', people: 'الموظفون', count: 'الجرد', moves: 'الحركات', setup: 'الإعدادات' };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('wh.' + k)) ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem('wh.' + k, JSON.stringify(v));
 
-const demo=()=>JSON.parse(localStorage.demo||JSON.stringify([
-  {code:'UNI-M',name:'زي موحد',cat:'زي',size:'M',qty:40,min:10},
-  {code:'HLM-01',name:'خوذة سلامة',cat:'خوذة',size:'موحد',qty:25,min:5},
-  {code:'PJM-L',name:'بجامة',cat:'بجامة',size:'L',qty:30,min:8}]));
+let conf = load('conf', {}), draft = load('draft', {}), db = emptyDb(), custody = {}, view = 'stock', q = '';
 
-async function api(d){
-  if(!conf.url){ // وضع تجريبي محلي
-    let it=demo();
-    if(d?.action==='add') it.push({code:d.code,name:d.name,cat:d.cat,size:d.size,qty:+d.qty,min:+d.min});
-    if(d?.action==='move'){const i=it.find(x=>x.code==d.code),n=i.qty+(d.type==='out'?-d.qty:+d.qty);
-      if(n<0) return {error:'insufficient'}; i.qty=n;}
-    localStorage.demo=JSON.stringify(it); return {items:it};
+// ---- البيانات ----
+const nowText = () => new Date().toLocaleString('sv-SE').slice(0, 16);
+async function send(op) {
+  if (op) op = { ...op, by: conf.by };
+  if (conf.url) {
+    const r = await fetch(conf.url, { method: 'POST', body: JSON.stringify({ key: conf.key, op }) }).then(r => r.json());
+    if (r.error) throw Error(r.error);
+    db = r.db;
+  } else {
+    db = load('db', db);
+    if (op) { const next = apply(db, op, nowText()); save('db', next); db = next; }
   }
-  const r=d?await fetch(conf.url,{method:'POST',body:JSON.stringify({...d,key:conf.key})})
-           :await fetch(`${conf.url}?key=${encodeURIComponent(conf.key||'')}`);
-  return r.json();
+  custody = {};
+  for (const m of db.moves) if (m.person) { const c = custody[m.person] ??= {}; c[m.code] = (c[m.code] || 0) + m.held; }
 }
-async function run(d){
-  $('#st').textContent='جارٍ التحميل…';
-  try{const r=await api(d);
-    if(r.error) throw Error({key:'المفتاح غير صحيح',insufficient:'الكمية غير كافية',notfound:'الكود غير موجود'}[r.error]||r.error);
-    items=r.items; render(); $('#st').textContent=conf.url?'متصل بالشيت':'وضع تجريبي (غير متصل بالشيت)';
-  }catch(e){$('#st').textContent='خطأ: '+e.message}
+function status(msg, bad) { $('#st').textContent = msg; $('#st').className = bad ? 'bad' : ''; }
+const online = () => status(conf.url ? 'مربوط بالشيت' : 'محفوظ على هذا الجهاز فقط');
+async function refresh() {
+  try { await send(); online(); } catch (e) { status('تعذر الاتصال: ' + e.message, true); }
+  render();
 }
-function render(){
-  const q=$('#q').value.trim().toLowerCase();
-  $('#rows').innerHTML=items.filter(i=>(cat=='الكل'||i.cat==cat)&&(i.name+i.code).toLowerCase().includes(q)).map(i=>
-    `<tr class="${i.qty<=i.min?'low':''}"><td>${i.name}<br><small style="color:var(--mut)">${i.code}</small></td><td>${i.size}</td><td class="q">${i.qty}</td>
-     <td class="a"><button data-t="in" data-c="${i.code}">إدخال</button> <button data-t="out" data-c="${i.code}">صرف</button></td></tr>`).join('')
-    ||'<tr><td colspan="4">لا توجد أصناف</td></tr>';
+
+const type = k => db.types.find(t => t.key === k);
+const item = c => db.stock.find(r => r.code === c);
+const label = c => { const r = item(c); return r ? `${esc(type(r.type).name)} <bdi>${esc(r.size)}</bdi>` : esc(c); };
+const person = id => db.people.find(p => p.id === id);
+const has = id => Object.entries(custody[id] || {}).filter(([, n]) => n);
+const signed = n => `<bdi class="${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${n}</bdi>`;
+const options = (list, sel, empty) => (empty ? `<option value="">${empty}</option>` : '') + list.map(s => `<option${s === sel ? ' selected' : ''}>${esc(s)}</option>`).join('');
+const table = (head, rows, none) => `<div class="tw"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('') || `<tr><td class="none" colspan="${head.length}">${none}</td></tr>`}</table></div>`;
+
+// ---- نافذة وحدة لكل النماذج؛ make يرجّع العملية ----
+function ask(title, html, make, ok = 'حفظ', extra = '') {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  $('#frm').innerHTML = `<h2>${title}</h2>${html}<div class="err" role="alert"></div><menu>${ok ? `<button class="p">${ok}</button>` : ''}<button type="button" data-do="close">${ok ? 'رجوع' : 'إغلاق'}</button>${extra}</menu>`;
+  $('#frm').onsubmit = async e => {
+    e.preventDefault();
+    const b = $('#frm .p'); b.disabled = true;
+    try {
+      const op = make(new FormData(e.target));
+      if (op) await send({ ...op, op: id });
+      $('#dlg').close(); online(); render();
+    } catch (err) { $('#frm .err').textContent = err.message; b.disabled = false; }
+  };
+  if (!$('#dlg').open) $('#dlg').showModal();
 }
-$('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c}">${c}</button>`).join(' ');
-const tabs=()=>document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.c==cat));
-$('#tabs').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;tabs();render()}};
-$('#q').oninput=render;
-$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  cur={code:b.dataset.c,type:b.dataset.t};$('#mt').textContent=(cur.type=='in'?'إدخال: ':'صرف: ')+items.find(i=>i.code==cur.code).name;$('#fm').reset();$('#dm').showModal()};
-const form=(id,fn)=>$(id).onsubmit=e=>{if(e.submitter.value=='x')return;fn(Object.fromEntries(new FormData(e.target)))};
-form('#fm',f=>run({action:'move',...cur,...f}));
-form('#fa',f=>run({action:'add',...f}));
-form('#fc',f=>{localStorage.cfg=JSON.stringify(f);location.reload()});
-$('#add').onclick=()=>{$('#fa').reset();$('#da').showModal()};
-$('#cfg').onclick=()=>{$('#fc').url.value=conf.url||'';$('#fc').key.value=conf.key||'';$('#dc').showModal()};
-tabs();run();
+const qtyField = (max = '') => `<label>الكمية<input name="qty" type="number" min="1" max="${max}" value="1" required></label>`;
+const noteField = '<label>ملاحظة<input name="note"></label>';
+const badField = '<label class="c"><input type="checkbox" name="bad">القطعة الراجعة تالفة (ما ترجع للرصيد)</label>';
+
+// ---- الشاشات ----
+const views = {
+  stock: () => db.types.map(t => {
+    const rows = db.stock.filter(r => r.type === t.key);
+    const need = s => db.people.filter(p => p.sizes[t.key] === s && !has(p.id).some(([c]) => item(c)?.type === t.key)).length;
+    return `<section><div class="bar"><h2>${esc(t.name)}</h2><span class="mut">${rows.reduce((n, r) => n + r.qty, 0)} قطعة بالمخزن</span><span class="sp"></span><button data-do="receive" data-id="${esc(t.key)}">إدخال شحنة</button></div>
+      <div class="sizes">${rows.map(r => { const n = need(r.size); return `<button data-do="item" data-id="${esc(r.code)}" class="${r.qty <= r.min ? 'low' : ''}"><bdi>${esc(r.size)}</bdi><b>${r.qty}</b><small>${n ? `${n} بانتظار الاستلام` : `الحد ${r.min}`}</small></button>`; }).join('')}</div></section>`;
+  }).join('') || '<p class="mut">ماكو أصناف. ضيف صنف من الإعدادات.</p>',
+
+  people: () => `<div class="bar"><input id="q" type="search" placeholder="بحث بالاسم أو الآيدي" aria-label="بحث" value="${esc(q)}"><button class="p" data-do="person">موظف جديد</button><button data-do="import">استيراد Excel</button></div><div id="list"></div>`,
+
+  count: () => {
+    const n = Object.keys(draft).length, past = [...new Set(db.counts.map(c => c.op))].reverse();
+    return `<div class="bar"><span class="mut">اكتب العدد الفعلي لكل قياس. الفروقات تتسجل عند الاعتماد، والحقل الفارغ ما يتغير.</span><span class="sp"></span><button data-do="clearCount" ${n ? '' : 'disabled'}>تفريغ</button><button class="p" data-do="approve" ${n ? '' : 'disabled'}>اعتماد الجرد (${n} من ${db.stock.length})</button></div>`
+      + table(['الصنف', 'رصيد النظام', 'المعدود', 'الفرق'], db.stock.map(r => { const d = draft[r.code];
+        return `<tr><td>${label(r.code)}</td><td class="n">${d ? d.system : r.qty}</td><td><input type="number" min="0" inputmode="numeric" aria-label="المعدود ${esc(r.code)}" data-count="${esc(r.code)}" value="${d ? esc(d.counted) : ''}"></td><td class="n">${d ? signed(d.counted - d.system) : ''}</td></tr>`; }), 'ماكو أصناف')
+      + `<h2 style="margin:26px 0 8px">عمليات الجرد السابقة</h2>`
+      + table(['التاريخ', 'المسؤول', 'قياسات معدودة', 'نقص', 'زيادة', ''], past.map(op => { const c = db.counts.filter(x => x.op === op), diff = c.map(x => x.counted - x.system);
+        return `<tr><td class="n"><bdi>${esc(c[0].date)}</bdi></td><td>${esc(c[0].by)}</td><td class="n">${c.length}</td><td class="n">${signed(diff.filter(x => x < 0).reduce((a, b) => a + b, 0))}</td><td class="n">${signed(diff.filter(x => x > 0).reduce((a, b) => a + b, 0))}</td><td class="e"><button data-do="countDetail" data-id="${esc(op)}">التفاصيل</button></td></tr>`; }), 'ماكو جرد معتمد بعد');
+  },
+
+  moves: () => `<div class="bar"><input id="q" type="search" placeholder="بحث بالموظف أو الصنف أو نوع الحركة" aria-label="بحث" value="${esc(q)}"></div><div id="list"></div>`,
+
+  setup: () => `<section><div class="bar"><h2>الأصناف والقياسات</h2><span class="sp"></span><button data-do="type">صنف جديد</button></div>`
+    + table(['الصنف', 'الرمز', 'القياسات', ''], db.types.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.key)}</td><td style="white-space:normal"><bdi>${t.sizes.map(esc).join(' · ')}</bdi></td><td class="e"><button data-do="type" data-id="${esc(t.key)}">تعديل</button></td></tr>`), 'ماكو أصناف')
+    + `</section><section><div class="bar"><h2>ملف Excel</h2></div><div class="bar"><button data-do="export">تصدير كل البيانات</button>${conf.url ? '' : '<button data-do="import">استيراد موظفين أو نسخة كاملة</button>'}</div></section>
+    <section><div class="bar"><h2>الربط بالشيت</h2><span class="mut">${conf.url ? 'مفعّل' : 'غير مفعّل'}</span></div><div class="bar"><button data-do="conf">الرابط والمفتاح واسم المسؤول</button></div></section>`
+};
+
+const lists = {
+  people: () => table(['الآيدي', 'الاسم الثلاثي', ...db.types.map(t => esc(t.name)), 'العهدة', ''],
+    db.people.filter(p => norm(p.name + ' ' + p.id).includes(norm(q.trim()))).map(p => `<tr><td class="n"><bdi>${esc(p.id)}</bdi></td><td>${esc(p.name)}</td>${db.types.map(t => `<td><bdi>${esc(p.sizes[t.key] || '—')}</bdi></td>`).join('')}<td class="n">${has(p.id).reduce((n, [, x]) => n + x, 0)}</td><td class="e"><button data-do="issue" data-id="${esc(p.id)}">صرف</button> <button data-do="card" data-id="${esc(p.id)}">الملف</button></td></tr>`),
+    db.people.length ? 'ماكو نتيجة مطابقة' : 'ماكو موظفين بعد. ضيف موظف، أو استورد ملف Excel بيه أعمدة: الآيدي، الاسم الثلاثي، وعمود لكل صنف.'),
+  moves: () => {
+    const undone = new Set(db.moves.map(m => m.ref)), seen = new Set();
+    const hits = db.moves.slice().reverse().filter(m => norm([m.type, m.code, type(item(m.code)?.type)?.name, person(m.person)?.name, m.person, m.note, m.by].join(' ')).includes(norm(q.trim())));
+    return table(['التاريخ', 'الحركة', 'الصنف', 'المخزن', 'الموظف', 'ملاحظة', 'المسؤول', ''], hits.slice(0, 300).map(m => {
+      const first = !seen.has(m.op); seen.add(m.op);
+      return `<tr><td class="n"><bdi>${esc(m.date)}</bdi></td><td>${esc(m.type)}</td><td>${label(m.code)}</td><td class="n">${signed(m.stock)}</td><td>${esc(person(m.person)?.name || m.person)}</td><td>${esc(m.note)}</td><td>${esc(m.by)}</td><td class="e">${m.ref || !first ? '' : undone.has(m.op) ? '<span class="mut">ملغية</span>' : `<button data-do="undo" data-id="${esc(m.op)}">إلغاء</button>`}</td></tr>`;
+    }), 'ماكو حركات') + (hits.length > 300 ? `<p class="mut">معروض آخر 300 من ${hits.length}. استخدم البحث أو صدّر الملف.</p>` : '');
+  }
+};
+
+function render() {
+  $('#nav').innerHTML = Object.entries(VIEWS).map(([k, n]) => `<button data-view="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('');
+  $('#main').innerHTML = views[view]();
+  if (lists[view]) $('#list').innerHTML = lists[view]();
+}
+
+// ---- الأوامر ----
+const actions = {
+  close: () => $('#dlg').close(),
+
+  receive: id => ask(`إدخال شحنة: ${esc(type(id).name)}`, `<div class="g">${db.stock.filter(r => r.type === id).map(r => `<label><bdi>${esc(r.size)}</bdi><input type="number" min="0" name="${esc(r.code)}" placeholder="0"></label>`).join('')}</div>${noteField}`,
+    f => ({ a: 'in', note: f.get('note'), lines: db.stock.filter(r => r.type === id).map(r => ({ code: r.code, qty: f.get(r.code) })) }), 'إدخال'),
+
+  item: id => ask(`${label(id)}: الرصيد ${item(id).qty}`, `<label>حد الطلب (تنبيه أحمر عنده)<input name="min" type="number" min="0" value="${item(id).min}" required></label>`,
+    f => ({ a: 'min', code: id, min: f.get('min') }), 'حفظ', `<button type="button" class="bad" data-do="scrap" data-id="${esc(id)}">إتلاف من الرصيد</button>`),
+  scrap: id => ask(`إتلاف ${label(id)}`, qtyField(item(id).qty) + noteField, f => ({ a: 'scrap', code: id, qty: f.get('qty'), note: f.get('note') }), 'إتلاف'),
+
+  person: id => { const p = person(id) || { sizes: {} };
+    ask(id ? 'تعديل موظف' : 'موظف جديد', `<label>الآيدي<input name="id" value="${esc(p.id)}" required></label><label>الاسم الثلاثي<input name="name" value="${esc(p.name)}" required></label>
+      <div class="g">${db.types.map(t => `<label>قياس ${esc(t.name)}<select name="s.${esc(t.key)}">${options(t.sizes, p.sizes[t.key], 'غير محدد')}</select></label>`).join('')}</div><label>ملاحظة<input name="note" value="${esc(p.note)}"></label>`,
+      f => ({ a: 'person', old: id, id: f.get('id'), name: f.get('name'), note: f.get('note'), sizes: Object.fromEntries(db.types.map(t => [t.key, f.get('s.' + t.key)])) }),
+      'حفظ', id ? `<button type="button" class="bad" data-do="delPerson" data-id="${esc(id)}">حذف</button>` : ''); },
+  delPerson: id => ask(`حذف ${esc(person(id).name)}؟`, '<p>تبقى حركاته السابقة بالسجل.</p>', () => ({ a: 'delPerson', person: id }), 'حذف الموظف'),
+
+  card: id => { const p = person(id), h = has(id);
+    ask(esc(p.name), `<p class="mut">الآيدي <bdi>${esc(p.id)}</bdi>${p.note ? ' · ' + esc(p.note) : ''}</p>
+      <div>${db.types.map(t => `<div class="row"><span>قياس ${esc(t.name)}</span><b><bdi>${esc(p.sizes[t.key] || 'غير محدد')}</bdi></b></div>`).join('')}</div>
+      <h2 style="margin-top:20px">العهدة الحالية</h2>${h.map(([c, n]) => `<div class="row"><span>${label(c)} × ${n}</span><button type="button" data-do="swap" data-id="${esc(id)}" data-code="${esc(c)}">تبديل</button><button type="button" data-do="giveBack" data-id="${esc(id)}" data-code="${esc(c)}">إرجاع</button></div>`).join('') || '<p class="mut">ما مستلم شي.</p>'}`,
+      null, '', `<button type="button" data-do="issue" data-id="${esc(id)}">صرف</button><button type="button" data-do="person" data-id="${esc(id)}">تعديل البيانات</button>`); },
+
+  issue: id => { const p = person(id), got = new Set(has(id).map(([c]) => item(c)?.type));
+    ask(`صرف إلى ${esc(p.name)}`, db.types.map(t => `<div class="g"><label>${esc(t.name)}<select name="s.${esc(t.key)}"><option value="">بدون</option>${db.stock.filter(r => r.type === t.key).map(r => `<option value="${esc(r.code)}"${r.size === p.sizes[t.key] ? ' selected' : ''}>${esc(r.size)} (متوفر ${r.qty})</option>`).join('')}</select></label><label>الكمية<input type="number" min="0" name="q.${esc(t.key)}" value="${p.sizes[t.key] && !got.has(t.key) ? 1 : 0}"></label></div>`).join('') + noteField,
+      f => ({ a: 'issue', person: id, note: f.get('note'), lines: db.types.filter(t => f.get('s.' + t.key)).map(t => ({ code: f.get('s.' + t.key), qty: f.get('q.' + t.key) })) }), 'صرف'); },
+
+  swap: (id, code) => { const r = item(code), p = person(id);
+    ask(`تبديل ${label(code)}`, `<p class="mut">${esc(p.name)}</p><label>القياس الجديد<select name="to" required>${'<option value="">اختار</option>' + db.stock.filter(x => x.type === r.type).map(x => `<option value="${esc(x.code)}">${esc(x.size)} (متوفر ${x.qty})</option>`).join('')}</select></label>${qtyField(custody[id][code])}${badField}<label class="c"><input type="checkbox" name="save" checked>تحديث قياسه بملفه</label>${noteField}`,
+      f => ({ a: 'swap', person: id, code, to: f.get('to'), qty: f.get('qty'), bad: !!f.get('bad'), save: !!f.get('save'), note: f.get('note') }), 'تبديل'); },
+  giveBack: (id, code) => ask(`إرجاع ${label(code)}`, `<p class="mut">${esc(person(id).name)}</p>${qtyField(custody[id][code])}${badField}${noteField}`,
+    f => ({ a: 'return', person: id, code, qty: f.get('qty'), bad: !!f.get('bad'), note: f.get('note') }), 'إرجاع'),
+
+  approve: () => { const lines = Object.entries(draft).map(([code, d]) => ({ code, ...d })), diff = lines.filter(l => +l.counted !== l.system);
+    ask('اعتماد الجرد', `<p>${lines.length} قياس معدود، ${diff.length} بيه فرق.</p>${diff.map(l => `<div class="row"><span>${label(l.code)}</span>${signed(l.counted - l.system)}</div>`).join('')}${noteField}`,
+      f => ({ a: 'count', lines, note: f.get('note') }), 'اعتماد');
+    const submit = $('#frm').onsubmit;
+    $('#frm').onsubmit = async e => { await submit(e); if (!$('#dlg').open) { draft = {}; save('draft', draft); render(); } }; },
+  clearCount: () => ask('تفريغ الأعداد المدخلة؟', '<p>الرصيد ما يتغير.</p>', () => { draft = {}; save('draft', draft); }, 'تفريغ'),
+  countDetail: op => { const c = db.counts.filter(x => x.op === op);
+    ask(`جرد <bdi>${esc(c[0].date)}</bdi>`, (c[0].note ? `<p class="mut">${esc(c[0].note)}</p>` : '') + table(['الصنف', 'النظام', 'المعدود', 'الفرق'], c.map(x => `<tr><td>${label(x.code)}</td><td class="n">${x.system}</td><td class="n">${x.counted}</td><td class="n">${signed(x.counted - x.system)}</td></tr>`)), null, ''); },
+
+  undo: op => ask('إلغاء هذه العملية؟', `${db.moves.filter(m => m.op === op).map(m => `<div class="row"><span>${esc(m.type)}: ${label(m.code)}</span>${signed(m.stock)}</div>`).join('')}<p class="mut">تتسجل حركة عكسية، والأصلية تبقى بالسجل.</p>`, () => ({ a: 'undo', target: op }), 'إلغاء العملية'),
+
+  type: id => { const t = type(id) || { sizes: [] };
+    ask(id ? 'تعديل صنف' : 'صنف جديد', `${id ? '' : '<label>الرمز (إنكليزي، ثابت بعد الحفظ)<input name="key" dir="ltr" placeholder="SHO" required></label>'}<label>اسم الصنف<input name="name" value="${esc(t.name)}" required></label><label>القياسات، مفصولة بفارزة<input name="sizes" dir="ltr" value="${esc(t.sizes.join(', '))}" required></label>`,
+      f => ({ a: 'type', isNew: !id, key: id || f.get('key'), name: f.get('name'), sizes: f.get('sizes').split(/[,،]/) }), 'حفظ', id ? `<button type="button" class="bad" data-do="delType" data-id="${esc(id)}">حذف</button>` : ''); },
+  delType: id => ask(`حذف ${esc(type(id).name)}؟`, '<p>ينحذف الصنف وقياساته من ملفات الموظفين.</p>', () => ({ a: 'delType', key: id }), 'حذف الصنف'),
+
+  conf: () => ask('الربط بالشيت', `<label>اسم المسؤول (يظهر بالحركات)<input name="by" value="${esc(conf.by)}"></label><label>رابط Apps Script (فارغ = حفظ على هذا الجهاز)<input name="url" type="url" dir="ltr" value="${esc(conf.url)}"></label><label>المفتاح<input name="key" type="password" dir="ltr" autocomplete="off" value="${esc(conf.key)}"></label>`,
+    f => { conf = Object.fromEntries([...f].map(([k, v]) => [k, v.trim()])); save('conf', conf); db = emptyDb(); setTimeout(refresh); }),
+
+  export: () => writeXlsxFile(toSheets(db).map((rows, i) => ({ sheet: SHEETS[i], rightToLeft: true, stickyRowsCount: 1, columns: rows[0].map(() => ({ width: 20 })),
+    data: rows.map((r, j) => r.map(v => ({ value: v, type: typeof v === 'number' ? Number : String, fontWeight: j ? undefined : 'bold' }))) }))).toFile(`warehouse-${nowText().slice(0, 10)}.xlsx`),
+  import: () => $('#file').click()
+};
+
+$('#file').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  try {
+    const book = await readXlsxFile(file), byName = SHEETS.map(n => book.find(s => s.sheet === n)?.data);
+    if (byName.every(Boolean) && !conf.url) {
+      const next = fromSheets(byName);
+      return ask('استرجاع نسخة كاملة؟', `<p>الملف بيه ${next.people.length} موظف و${next.moves.length} حركة. يستبدل كل البيانات الحالية على هذا الجهاز.</p>`, () => { save('db', next); setTimeout(refresh); }, 'استبدال');
+    }
+    const rows = peopleRows(db, byName[2] || book[0].data), good = [], bad = [];
+    let trial = db;
+    rows.forEach((r, i) => { try { if (good.some(g => g.id === r.id)) throw Error('الآيدي مكرر بالملف: ' + r.id); trial = apply(trial, { op: 'x', a: 'people', rows: [r] }, ''); good.push(r); } catch (err) { bad.push(`${i + 1}. ${err.message}`); } });
+    ask('استيراد موظفين', `<p>${good.length} جاهز للاستيراد. الآيدي الموجود تتحدث بياناته.</p>${bad.length ? `<p class="neg">${bad.length} ما راح ينضاف (حسب ترتيبه بالملف):</p><div class="err" style="margin:0">${bad.map(esc).join('\n')}</div>` : ''}`, () => ({ a: 'people', rows: good }), good.length ? 'استيراد' : '');
+  } catch (err) { ask('ما انقرأ الملف', `<p>${esc(err.message)}</p>`, null, ''); }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.view) { view = b.dataset.view; q = ''; render(); }
+  else if (b.dataset.do) actions[b.dataset.do](b.dataset.id, b.dataset.code);
+});
+$('#main').addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; $('#list').innerHTML = lists[view](); } });
+$('#main').addEventListener('change', e => {
+  const c = e.target.dataset.count; if (!c) return;
+  const v = e.target.value;
+  if (v === '' || !Number.isInteger(+v) || +v < 0) delete draft[c]; else draft[c] = { system: item(c).qty, counted: +v };
+  save('draft', draft);
+  // تحديث الصف والعداد فقط حتى ما يضيع التركيز
+  const cells = e.target.closest('tr').cells, d = draft[c], n = Object.keys(draft).length;
+  if (!d) e.target.value = '';
+  cells[1].textContent = d ? d.system : item(c).qty; cells[3].innerHTML = d ? signed(d.counted - d.system) : '';
+  const ok = $('[data-do=approve]'); ok.disabled = $('[data-do=clearCount]').disabled = !n; ok.textContent = `اعتماد الجرد (${n} من ${db.stock.length})`;
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && conf.url && !$('#dlg').open && !$('#main').contains(document.activeElement)) refresh(); });
+render(); refresh();
 </script>
 </body>
 </html>
