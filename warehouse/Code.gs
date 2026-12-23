@@ -43,10 +43,13 @@ function doPost(e) {
     lock.waitLock(20000);
     const before = read_();
     let db = fromSheets(before);
-    if (o.op) {
+    // عملية وصلت ونجحت بس الرد ضاع: ما تتنفذ مرتين
+    const cache = CacheService.getScriptCache();
+    if (o.op && !cache.get(String(o.op.op))) {
       db = apply(db, o.op, Utilities.formatDate(new Date(), 'Asia/Baghdad', 'yyyy-MM-dd HH:mm'));
       save_(db, before);
       SpreadsheetApp.flush();
+      cache.put(String(o.op.op), '1', 21600);
     }
     return out({ db: db });
   } catch (err) {

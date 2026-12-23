@@ -1,6 +1,6 @@
 // node test.js — يختبر المنطق و Code.gs على شيت وهمي
 const assert = require('assert'), fs = require('fs'), vm = require('vm');
-const { emptyDb, upgrade, apply, held, toSheets, fromSheets, SHEETS } = require('./core.js');
+const { emptyDb, upgrade, apply, held, shortages, toSheets, fromSheets, SHEETS } = require('./core.js');
 let n = 0, db = emptyDb();
 const run = o => (db = apply(db, { op: 'o' + ++n, ...o }, '2026-01-01 10:00'));
 const qty = c => db.stock.find(r => r.code === c).qty;
@@ -28,6 +28,17 @@ assert.equal(qty('BDY-L'), 6);
 assert.deepEqual(apply(db, { op: 'o' + n, a: 'count', lines: [] }, ''), db); // إعادة الإرسال ما تتكرر
 assert.deepEqual(fromSheets(toSheets(db)), db);
 
+// إلغاء إرجاع لموظف محذوف ما يسجل عهدة وهمية، واسمه يبقى بالسجل
+run({ a: 'person', id: '55', name: 'سعد كريم علي', sizes: { BDY: 'L' } });
+run({ a: 'issue', person: '55', lines: [{ code: 'BDY-L', qty: 1 }] });
+assert.deepEqual(shortages(db).find(x => x.code === 'BDY-L'), { code: 'BDY-L', need: 2, buy: 2 });
+run({ a: 'return', person: '55', code: 'BDY-L', qty: 1 });
+const ret = 'o' + n;
+run({ a: 'delPerson', person: '55' });
+no({ a: 'undo', target: ret }, /محذوف/);
+assert(toSheets(db)[3].some(r => r[7] === 'سعد كريم علي'));
+assert.deepEqual(fromSheets(toSheets(db)), db);
+
 // الحصص، والمطارة بقياس واحد تلقائي، وترقية بيانات النسخة السابقة
 assert.deepEqual(db.types.map(t => t.name + t.kit), ['بدي3', 'بجامة2', 'خوذة1', 'مطارة1', 'قمصلة1']);
 assert.equal(db.people[0].sizes.BTL, 'موحد');
@@ -41,7 +52,7 @@ for (const u of [upgrade(JSON.parse(JSON.stringify(old))), fromSheets(oldSheets)
 }
 
 // شيت وهمي
-const book = {}, props = {};
+const book = {}, props = {}, cache = {};
 const sheet = () => ({ cells: [], max: 20,
   setRightToLeft() { return this; }, setFrozenRows() {}, getMaxRows() { return this.max; }, insertRowsAfter(_, k) { this.max += k; },
   getLastColumn() { return Math.max(1, ...this.cells.map(r => r.length)); },
@@ -51,7 +62,7 @@ const sheet = () => ({ cells: [], max: 20,
       setValues(v) { v.forEach((x, i) => { assert.equal(x.length, w); s.cells[r - 1 + i] = x.slice(); }); } }; } });
 const g = vm.createContext({ console: { log() {} }, SpreadsheetApp: { getActive: () => ({ getSheetByName: k => book[k] || null, insertSheet: k => (book[k] = sheet()) }), flush() {} },
   PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k], setProperty: (k, v) => { props[k] = v; } }) },
-  LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, Utilities: { getUuid: () => 'k', formatDate: () => '2026-01-01 10:00' },
+  LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, CacheService: { getScriptCache: () => ({ get: k => cache[k], put: (k, v) => { cache[k] = v; } }) }, Utilities: { getUuid: () => 'k', formatDate: () => '2026-01-01 10:00' },
   ContentService: { MimeType: {}, createTextOutput: t => ({ setMimeType: () => JSON.parse(t) }) } });
 for (const f of ['core.js', 'Code.gs']) vm.runInContext(fs.readFileSync(__dirname + '/' + f, 'utf8'), g);
 g.setup();
@@ -66,4 +77,7 @@ both({ op: 'd', a: 'delPerson', person: '05' });
 both({ op: 'e', a: 'delType', key: 'PJM' });
 both({ op: 'f', a: 'type', isNew: true, key: 'SHO', name: 'حذاء', sizes: ['41', '42'] });
 both({ op: 'g', a: 'count', lines: [{ code: 'BDY-L', system: 8, counted: 7 }] });
+const again = { op: 'h', a: 'person', id: '99', name: 'علي حسن كاظم', sizes: {} };
+both(again);
+assert(!post(again).error); // الرد ضاع وانعاد الإرسال
 console.log('كل الاختبارات نجحت');

@@ -44,6 +44,23 @@ function held(db, code, person) {
   }, 0);
 }
 
+// المتبقي من حصة كل موظف حسب الكود، والمطلوب شراؤه حتى تكتمل الحصص ويبقى حد الطلب
+function shortages(db) {
+  var got = {}, need = {}, codes = {};
+  db.stock.forEach(function (r) { codes[r.code] = r.type; });
+  db.moves.forEach(function (m) { if (m.held) { var k = m.person + '|' + codes[m.code]; got[k] = (got[k] || 0) + m.held; } });
+  db.people.forEach(function (p) {
+    db.types.forEach(function (t) {
+      var left = t.kit - (got[p.id + '|' + t.key] || 0), code = t.key + '-' + p.sizes[t.key];
+      if (left > 0 && p.sizes[t.key]) need[code] = (need[code] || 0) + left;
+    });
+  });
+  return db.stock.map(function (r) {
+    var n = need[r.code] || 0;
+    return { code: r.code, need: n, buy: Math.max(0, n + r.min - r.qty) };
+  });
+}
+
 function setType(db, t) {
   var key = text(t.key).toUpperCase(), name = text(t.name);
   var sizes = t.sizes.map(text).filter(function (s, i, a) { return s && a.indexOf(s) === i; });
@@ -105,10 +122,11 @@ function apply(source, o, now) {
 
   function post(type, code, stock, inHand, person, ref) {
     var row = find(db.stock, 'code', code) || fail('الصنف ' + code + ' غير موجود');
+    if (inHand > 0 && !find(db.people, 'id', person)) fail('الموظف ' + person + ' محذوف، ما تنسجل عليه عهدة');
     if (row.qty + stock < 0) fail('رصيد ' + code + ' ما يكفي، المتوفر ' + row.qty);
     if (inHand < 0 && held(db, code, person) + inHand < 0) fail('الكمية أكبر من عهدة الموظف من ' + code);
     row.qty += stock;
-    db.moves.push({ op: o.op, date: now, type: type, code: code, stock: stock, held: inHand, person: person || '', note: note, by: by, ref: ref || '' });
+    db.moves.push({ op: o.op, date: now, type: type, code: code, stock: stock, held: inHand, person: person || '', name: person ? (find(db.people, 'id', person) || { name: '' }).name : '', note: note, by: by, ref: ref || '' });
   }
   function needPerson() { return find(db.people, 'id', o.person) || fail('الموظف غير موجود'); }
   function lines() {
@@ -180,7 +198,7 @@ function toSheets(db) {
     [['الآيدي', 'الاسم الثلاثي', 'ملاحظة'].concat(db.types.map(function (t) { return t.name + ' [' + t.key + ']'; }))]
       .concat(db.people.map(function (p) { return [p.id, p.name, p.note].concat(db.types.map(function (t) { return p.sizes[t.key] || ''; })); })),
     [['رقم العملية', 'التاريخ', 'الحركة', 'الكود', 'أثر المخزن', 'أثر العهدة', 'آيدي الموظف', 'اسم الموظف', 'ملاحظة', 'المسؤول', 'إلغاء للعملية']]
-      .concat(db.moves.map(function (m) { return [m.op, m.date, m.type, m.code, m.stock, m.held, m.person, names[m.person] || '', m.note, m.by, m.ref]; })),
+      .concat(db.moves.map(function (m) { return [m.op, m.date, m.type, m.code, m.stock, m.held, m.person, names[m.person] || m.name || '', m.note, m.by, m.ref]; })),
     [['رقم العملية', 'التاريخ', 'الكود', 'رصيد النظام', 'المعدود', 'الفرق', 'ملاحظة', 'المسؤول']]
       .concat(db.counts.map(function (c) { return [c.op, c.date, c.code, c.system, c.counted, c.counted - c.system, c.note, c.by]; }))
   ];
@@ -202,7 +220,7 @@ function fromSheets(s) {
   db.types.slice().forEach(function (t) { setType(db, t); });
   db.people = peopleRows(db, s[2]);
   db.moves = body(3).map(function (r) {
-    return { op: text(r[0]), date: text(r[1]), type: text(r[2]), code: text(r[3]), stock: Number(r[4]) || 0, held: Number(r[5]) || 0, person: text(r[6]), note: text(r[8]), by: text(r[9]), ref: text(r[10]) };
+    return { op: text(r[0]), date: text(r[1]), type: text(r[2]), code: text(r[3]), stock: Number(r[4]) || 0, held: Number(r[5]) || 0, person: text(r[6]), name: text(r[7]), note: text(r[8]), by: text(r[9]), ref: text(r[10]) };
   });
   db.counts = body(4).map(function (r) {
     return { op: text(r[0]), date: text(r[1]), code: text(r[2]), system: Number(r[3]) || 0, counted: Number(r[4]) || 0, note: text(r[6]), by: text(r[7]) };
@@ -227,4 +245,4 @@ function peopleRows(db, rows) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, upgrade: upgrade, apply: apply, held: held, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };
+if (typeof module !== 'undefined') module.exports = { emptyDb: emptyDb, upgrade: upgrade, apply: apply, held: held, shortages: shortages, toSheets: toSheets, fromSheets: fromSheets, peopleRows: peopleRows, SHEETS: SHEETS };
