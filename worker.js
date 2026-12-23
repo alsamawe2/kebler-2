@@ -30,6 +30,13 @@ function unitPrice(id) {
 }
 const VARIANTS = { 3: { "60 ml": 6000, "130 ml": 10500 }, 24: { "ذهبي / عدسة وردية": 15000, "أسود / عدسة داكنة": 15000 } };
 
+// السعر من هنا فقط؛ منتج أو خيار غير معروف = null ويُرفض الطلب
+function priceOf(it) {
+  const id = parseInt(it && it.id, 10), variant = String((it && it.variant) || "");
+  if (VARIANTS[id] && variant) return Object.hasOwn(VARIANTS[id], variant) ? VARIANTS[id][variant] : null;
+  return PRICES[id] == null ? null : unitPrice(id);
+}
+
 function getPromos(env) { try { return JSON.parse(env.PROMO_CODES || "{}"); } catch { return {}; } }
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -116,6 +123,7 @@ export default {
       const addr  = String(body.addr  || "").trim().slice(0,200);
       const promoCode = String(body.promo || "").trim().toLowerCase();
       if (!items.length || !name || !phone) return json({ ok:false, error:"missing" }, origin, 400);
+      if (items.some(it => priceOf(it) == null)) return json({ ok:false, error:"unknown item", detail:"منتج غير متوفر بالسلة، حدّث الصفحة وأضفه من جديد" }, origin, 400);
 
       // التحقق من الخصم (دخول + لمرة واحدة) قبل أي شيء
       let email = null, applyPromo = false;
@@ -130,15 +138,12 @@ export default {
         applyPromo = true;
       }
 
-      let total = 0, anyUnverified = false;
+      let total = 0;
       const lineTexts = items.map((it, i) => {
         const id = parseInt(it.id, 10);
         const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
         const variant = it.variant ? String(it.variant).slice(0, 60) : "";
-        let unit;
-        if (VARIANTS[id] && variant && VARIANTS[id][variant] != null) unit = VARIANTS[id][variant];
-        else if (PRICES[id] != null) unit = unitPrice(id);
-        else { unit = parseInt(it.price,10) || 0; anyUnverified = true; }
+        const unit = priceOf(it);
         const sum = unit * qty; total += sum;
         const nm = String(it.name || ("#"+id)).slice(0,60);
         return (i+1)+". "+nm+(variant?" - "+variant:"")+" × "+qty+"  ➜  "+fmt(sum)+" د.ع";
@@ -166,8 +171,6 @@ export default {
         + (addr ? "\n📍 العنوان: "+addr : "")
         + (body.notes ? "\n📝 ملاحظات: "+String(body.notes).slice(0,200) : "")
         + "\n━━━━━━━━━━━━━━━\n⏰ "+new Date().toLocaleString("ar-IQ");
-      if (anyUnverified) msg += "\n⚠️ يحتوي منتجاً غير مُتحقَّق من سعره (حدّث PRICES في الـ Worker).";
-
       if (!env.TG_TOKEN || !env.TG_CHAT) return json({ ok:false, error:"config", detail:"TG_TOKEN/TG_CHAT غير مضبوطة" }, origin, 500);
       const tgUrl = "https://api.telegram.org/bot" + env.TG_TOKEN + "/sendMessage";
       const r = await fetch(tgUrl, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ chat_id: env.TG_CHAT, text: msg }) });
